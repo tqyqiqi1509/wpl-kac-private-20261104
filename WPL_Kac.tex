@@ -1,0 +1,2268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{microtype,booktabs,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Kac's conjecture for split weighted projective lines},pdfauthor={Qiyue Tang}}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlist{itemsep=2pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\kk}{\mathbb Q}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\WW}{\mathscr W}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\bb}{{\boldsymbol{\beta}}}
+\newcommand{\la}{{\boldsymbol{\lambda}}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Coeff}{\operatorname{Coeff}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Uv}{U_{\mathrm{vert}}}
+\newcommand{\Poch}[1]{(t;t)_{#1}}
+
+\title{Kac's conjecture for split weighted projective lines}
+\author{Qiyue Tang}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{}
+\begin{NoHyper}
+\footnotetext{\textit{2020 Mathematics Subject Classification.}
+Primary 14H60, 16G20; Secondary 17B67, 17B69.\newline
+\textit{Keywords.} Weighted projective lines, Kac polynomials,
+Lie conformal algebras, current algebras, wheel conditions.}
+\end{NoHyper}
+\endgroup
+\begin{abstract}
+We prove Schiffmann's Kac conjecture for standard split
+Geigle--Lenzing weighted projective lines in all weight types.
+\end{abstract}
+
+\begingroup\color{blue}
+\section*{AI use}
+The research was developed using GPT-6-Pro in three rounds, covering
+approximately 9 hours and 32 minutes of archived work, including review
+and preparation of the research packages. Codex was used to audit the
+arguments and revise the exposition. The research manuscript subsequently
+passed a Rethlas-OSV review \cite{RethlasOSV,OSV}.
+\par\endgroup
+
+\section{Introduction}
+
+Kac's theorem relates the classification of indecomposable representations
+of a quiver to the positive roots of a Kac--Moody algebra. Over a finite
+field, absolute indecomposability means indecomposability after extension
+to an algebraic closure. For a loopless quiver and a fixed dimension
+vector, Kac proved that the number of absolutely indecomposable
+isomorphism classes is a polynomial in the field size. He conjectured
+that its coefficients are nonnegative and that its constant term is the
+corresponding root multiplicity \cite{Kac80,Kac82,Kac83}. These assertions
+connect finite-field enumeration with the structure of an independently
+defined Lie algebra.
+
+Crawley--Boevey and Van den Bergh proved both assertions for indivisible
+dimension vectors, using deformed preprojective algebras and quiver
+varieties \cite[Theorem 1.1]{CBVdB}. Hausel proved the constant-term
+assertion for arbitrary dimension vectors \cite{Hausel}, and
+Hausel--Letellier--Rodriguez-Villegas proved coefficient positivity in
+general \cite{HLRVPos}. Thus the two ordinary-quiver conjectures hold
+also for divisible dimension vectors. Their Lie algebra is the ordinary
+Kac--Moody algebra of the quiver.
+
+Weighted projective lines give a different hereditary category.
+Geigle and Lenzing introduced them in their study of canonical algebras
+\cite{GL}. A weighted projective line consists of the projective line,
+distinct marked points, and a positive integer weight at each mark.
+Its coherent sheaves form a hereditary abelian category, while their
+Grothendieck group is identified with the root lattice of an affinized
+star-shaped graph. The star has one central vertex and a leg with one
+fewer vertices than the corresponding weight. Vector bundles correspond
+to ordinary bundles on the projective line equipped with flags at the
+marks; finite-length sheaves are described by ordinary and exceptional
+tubes.
+
+The representation type depends on the sign of
+\(2-\sum_i(1-1/p_i)\), where \(p_i\) are the weights. The domestic,
+tubular, and wild cases correspond respectively to positive, zero, and
+negative sign. The associated stars are respectively of finite, affine,
+and indefinite type. 
+
+Schiffmann's Hall-algebra construction led him to formulate the weighted
+projective-line analogue in \cite[Section 9.2]{Sch}. It has two parts.
+The geometric part predicts the root support of indecomposable sheaves,
+the expected dimension of their parameter families, and a unique maximal
+family. The arithmetic part predicts a counting polynomial with
+nonnegative integral coefficients, the expected leading term, and
+constant term equal to the root multiplicity in an enlarged current
+algebra. Schiffmann established these assertions in the domestic and
+tubular situations described in that paper. The enlarged current
+presentation, rather than its ordinary-loop quotient, is essential to
+the formulation in indefinite type.
+
+Crawley--Boevey proved the root-support theorem for all weighted
+projective lines over an algebraically closed field
+\cite[Theorem 1]{CB}. His theorem includes wild weights and arbitrary
+classes: a positive root is represented by an indecomposable sheaf, a
+real root has one such isomorphism class, and an imaginary root has
+infinitely many. The proof constructs elements satisfying the current
+relations in the Hall Lie algebra of the root category and uses
+reflection arguments. The related parabolic-bundle analysis
+\cite{CBPar} supplies the multiplicatively generic nonemptiness result
+used below. Root support and real-root uniqueness therefore precede the
+enumerative comparison studied here.
+
+Uniform polynomiality for the total weighted-projective-line counts is
+recorded in \cite[Section 5]{PS}; Plamondon and Schiffmann also prove
+polynomial counting for almost concealed-canonical algebras, including
+canonical and squid algebras \cite[Theorem 1.1]{PS}. Their tilting
+argument distinguishes counts in the relevant torsion-pair pieces from
+counts of all coherent sheaves. On the geometric side,
+Dobrovolska--Ginzburg--Travkin express absolute indecomposable counts in
+terms of cotangent-stack geometry, with applications to parabolic
+bundles \cite{DGT}. 
+
+Mellit's formula counts all geometrically indecomposable parabolic
+bundles of a prescribed positive rank, integer degree, and flag type
+\cite[Corollary 7.4]{Mellit}. In genus zero it is independent of the
+degree and the positions of the rational marks. The joint polynomiality
+of his symmetric-function series and the quiver specialization of
+Hausel--Letellier--Rodriguez-Villegas
+\cite[Theorem 1.3.1]{HLRV2} identify its constant term with an ordinary
+quiver Kac polynomial evaluated at one. Mellit's Poincare formula
+\cite[Theorem 7.12]{Mellit}, combined with nonemptiness and connectedness
+of the corresponding generic character varieties, gives the
+nonnegative coefficients and prescribed leading term. The specialization
+and its hypotheses are set out in Section~\ref{sec:wpl}.
+
+The remaining algebraic comparison uses Schiffmann's original enlarged
+current algebra. Its positive presentation has one simple generator
+at each integer mode, quadratic mode-transfer relations, and polarized
+cubic Serre relations. Enriquez already studied this presentation for
+general Cartan matrices \cite[Proposition 1.5]{Enr}. The canonical map
+to the ordinary loop algebra can have an imaginary-root kernel.
+The weighted-projective-line specialization uses the ordinary
+quiver polynomial at one, whereas the ordinary Kac--Moody
+multiplicity is its value at zero.
+
+We compute the character of the Lie conformal algebra defined by these
+simple-generator localities and cubic Serre relations. For every finite
+simple loopless graph, its translation coinvariants have Hilbert
+polynomial equal to the full ordinary Kac polynomial
+(Theorem~\ref{thm:main}). Finite freeness over the translation operator
+then gives that polynomial's value at one in every integer current
+degree. A cyclic-module construction proves that the positive
+presentation embeds in the full original current algebra. These results
+give the missing constant-term comparison for every star, including
+indefinite stars and divisible root types.
+
+Together with the preceding counting theorems, the comparison proves
+both parts of Schiffmann's conjecture for the standard split
+Geigle--Lenzing category (Theorem~\ref{cor:wpl}). Here ``split'' means
+that the specified marks are rational over the finite field, as in the
+counting formulation. Over an algebraically closed field this imposes
+no restriction on their positions. The theorem includes every nonzero
+effective class, all integer bundle degrees, and the torsion classes.
+The maximal-family assertion follows from an explicit orbit-counting
+identity and the leading coefficient of the counting polynomial.
+
+The character proof combines a Gordon filtration for ordinary wheel
+polynomials with the free-vertex functional construction of
+Dotsenko--Mozgovoy and Roitman \cite{DM,R98,R01}. The cubic Serre
+ideal has exactly the mixed triple wheels as its full annihilator.
+Spectral flow excludes translation torsion, and PBW and Hua's identity
+identify the resulting character. General Kac characters already occur
+in geometric BPS constructions \cite{DHSM,BD}. Recent work of
+Muthiah--Weekes \cite{MW} and Jindal--Negu\c t \cite{JNLoop}
+also gives general-quiver shuffle and polynomial realizations.
+The calculation here concerns the stated classical conformal quotient
+and the original integer-mode presentation; its ordinary wheel space
+is computed directly. Section~\ref{subsec:wild-example} gives a
+rank-two wild example exhibiting the difference between the values
+at zero and one.
+
+\section{Current and conformal presentations}
+We use \(\NN=\{0,1,2,\ldots\}\), \(\ZZ\) for the integers,
+\(\kk=\mathbb Q\), and \(\CC\) for the complex numbers. All Lie,
+conformal, and vertex algebras below are over \(\kk\), with scalar
+extension to \(\CC\) allowed. An absolutely indecomposable object is
+one that remains indecomposable after algebraic closure.
+
+Fix a finite simple loopless graph \(Q=(I,E_Q)\), with finite vertex
+set \(I\) and edge set \(E_Q\). Write \(\ee_i\) for the standard
+basis vectors of \(\ZZ^I\). Fix an orientation of each edge; the
+resulting quiver is used to define its ordinary Kac polynomials
+\(A_{Q,\bb}(q)\). For \(\bb=(\beta_i)_{i\in I}\in\NN^I\setminus\{0\}\),
+this polynomial counts absolutely indecomposable representations of
+dimension \(\bb\) over \(\mathbb F_q\). It is independent of the
+orientation. Its Tits form and symmetric Cartan matrix are
+\[
+ T(\bb)=\sum_i\beta_i^2-
+            \sum_{\{i,j\}\in E_Q}\beta_i\beta_j,\qquad
+ a_{ij}=\begin{cases}2,&i=j,\\-1,&\{i,j\}\in E_Q,\\0,&\text{otherwise}.
+ \end{cases}
+\]
+Thus \(A=(a_{ij})\) denotes this matrix.
+
+For a graded vector space with finite-dimensional pieces we use
+\(\Hilb(V;t)=\sum_d\dim(V_d)t^d\); the grading will be specified.
+Polynomial degree means total degree, with \(\deg0=-\infty\).
+The symbol \(\Sym(U)\) is the symmetric algebra of a vector space
+\(U\), and \(U(\mathfrak a)\) is the ordinary universal enveloping
+algebra of a Lie algebra \(\mathfrak a\). Empty sums and products
+are zero and one, respectively. The Kronecker symbol \(\delta_{ab}\)
+is one for \(a=b\) and zero otherwise, and
+\(\operatorname{ad}(a)(x)=[a,x]\). A restricted dual means the direct
+sum of the duals of the finite joint homogeneous pieces, in root
+degree and the energy grading defined below.
+
+\begin{definition}\label{def:current}
+The positive enlarged-current presentation \(L^+(Q)\) has generators
+\(e_i[k]\), \(i\in I\), \(k\in\ZZ\), with relations
+\begin{align}
+[e_i[k],e_j[l]]&=0
+ &&\text{if }i=j\text{ or }\{i,j\}\notin E_Q, \label{eq:comm}\\
+[e_i[k+1],e_j[l]]&=[e_i[k],e_j[l+1]]
+ &&\text{if }\{i,j\}\in E_Q, \label{eq:shift}\\
+[e_i[k],[e_i[l],e_j[m]]]&=0
+ &&\text{if }\{i,j\}\in E_Q. \label{eq:serre}
+\end{align}
+Its grading is \(\deg e_i[k]=(\ee_i,k)\);
+\(L^+(Q)_{\bb,d}\) denotes the piece of root degree \(\bb\)
+and total current degree \(d\).
+\end{definition}
+
+The algebra in Definition~\ref{def:current} is the positive factor of
+the enlarged-current algebra specified in the original WPL conjecture.
+It is also exactly Enriquez's \(\widetilde F_+(A)\), for the matrix \(A\) above, by
+\cite[Proposition 1.5]{Enr}. We compute its root-space dimensions below.
+Its canonical ordinary-loop quotient generally has smaller
+imaginary root spaces.
+
+
+A Lie conformal algebra is a \(\kk[D]\)-module with a polynomial
+bracket
+\[
+ [a_\lambda b]=\sum_{n\ge0}\frac{\lambda^n}{n!}a_{(n)}b.
+\]
+It satisfies sesquilinearity
+\([Da_\lambda b]=-\lambda[a_\lambda b]\),
+\([a_\lambda Db]=(D+\lambda)[a_\lambda b]\), skew symmetry
+\([a_\lambda b]=-[b_{-\lambda-D}a]\), and the conformal Jacobi identity
+\[
+ [a_\lambda[b_\mu c]]-[b_\mu[a_\lambda c]]
+       =[[a_\lambda b]_{\lambda+\mu}c].
+\]
+Even means that all parity signs are positive. Locality \(N_{ij}\)
+means \(e_i{}_{(n)}e_j=0\) for \(n\ge N_{ij}\).
+The free object is universal among these algebras with the specified
+generator localities. Its conformal ideals are \(D\)-stable subspaces
+closed under every nonnegative product on either side.
+The universal enveloping vertex algebra \(\Uv(A)\) of a Lie conformal
+algebra \(A\) is the vertex algebra universal for conformal maps from
+\(A\). Its fields are \(Y(a,z)=\sum_{n\in\ZZ}a_{(n)}z^{-n-1}\);
+the vector \(\mathbf1\) is its vacuum and \(D\) its translation.
+These conventions are those of \cite[Section 4]{DM}.
+
+For a Lie conformal algebra \(A\), its coefficient Lie algebra is
+\[
+ \Coeff(A)=
+ \frac{A\otimes\kk[t,t^{-1}]}
+ {(D+\partial_t)(A\otimes\kk[t,t^{-1}])},
+\]
+where \(a(k)\) is the class of \(a\otimes t^k\), \(k\in\ZZ\).
+For \(k\in\ZZ\) and \(n\in\NN\), the binomial coefficient is
+\(\binom{k}{n}=k(k-1)\cdots(k-n+1)/n!\), with \(\binom{k}{0}=1\).
+The coefficient symbols satisfy
+\[
+ (Da)(k)=-k\,a(k-1),\qquad
+ [a(k),b(l)]=\sum_{n\ge0}\binom kn
+            (a_{(n)}b)(k+l-n).
+\]
+The sum is finite for fixed fields \(a,b\).
+
+Write \(\Coeff(A)_-\) and
+\(\Coeff(A)_+\) for the spans of its negative and nonnegative
+coefficient indices, respectively. The notation refers to coefficient
+indices, not to total current degrees.
+
+\begin{proposition}[Enveloping construction]\label{prop:envelope}
+For an even Lie conformal algebra \(A\), the map
+\(a\mapsto a(-1)\) is a vector-space isomorphism
+\(A\simeq\Coeff(A)_-\). Its universal enveloping vertex algebra has
+underlying vector space, with \(\kk\) the trivial
+\(\Coeff(A)_+\)-module,
+\[
+ \Uv(A)=U(\Coeff(A))\otimes_{U(\Coeff(A)_+)}\kk
+          \simeq U(\Coeff(A)_-).
+\]
+In particular, \(A\) embeds in \(\Uv(A)\). The latter has a
+cocommutative coproduct making the elements of \(A\) primitive.
+\end{proposition}
+\begin{proof}
+Both coefficient-index halves are stable under \(D+\partial_t\).
+The bracket formula makes them Lie subalgebras: for two nonnegative
+indices, \(\binom{k}{n}=0\) when \(n>k\); for two negative indices,
+\(k+l-n<0\). The inverse of \(a\mapsto a(-1)\) on the negative
+half is
+\[
+ a(-n-1)\longmapsto D^n a/n!\qquad(n\ge0).
+\]
+It respects \((Da)(-n-1)=(n+1)a(-n-2)\), and these are precisely
+the negative-half coefficient relations, so it is well defined.
+The standard envelope construction
+\cite[Section 4.2.3]{DM} equips the displayed induced module with
+fields \(Y(a,z)=\sum_k a(k)z^{-k-1}\), vacuum \(1\), and the
+universal property for conformal maps from \(A\).
+PBW for the ordered decomposition
+\(\Coeff(A)=\Coeff(A)_-\oplus\Coeff(A)_+\) identifies this module
+with \(U(\Coeff(A)_-)\) and injects its generating Lie algebra.
+This proves the claimed injection of \(A\).
+The conformal map \(a\mapsto a\otimes1+1\otimes a\) extends
+uniquely to a vertex-algebra map on the envelope. The corresponding
+counit kills \(A\) and sends the vacuum to one. Coassociativity and
+cocommutativity hold on \(A\) and hence on its envelope by
+universality. Under the PBW identification this is the ordinary
+enveloping coproduct; compare \cite[Propositions 4.5--4.6]{DM}.
+\end{proof}
+
+Let \(C\) be the free even Lie conformal algebra on \(e_i\), with
+locality zero for equal colors and nonedges, and locality one on an
+edge. Thus \([e_i{}_\lambda e_j]\) is constant in \(\lambda\) on an
+edge, and is zero otherwise. Put
+\[
+ r_{ij}=e_i{}_{(0)}(e_i{}_{(0)}e_j),\qquad
+ J=\langle r_{ij}: (i,j)\text{ is an ordered adjacent pair}\rangle_{\mathrm{conf}},
+ \qquad R=C/J.
+\]
+Both orders of each adjacent pair occur, so both endpoint repetitions
+are imposed.
+Give \(C\) and \(R\) root degree \(\ee_i\) on \(e_i\) and root degree zero
+on \(D\); \(R_\bb\) is its root-\(\bb\) component.
+Give both algebras the internal grading
+\[
+ \deg_{\mathrm{int}} e_i=0,\quad
+ \deg_{\mathrm{int}}D=-1,\quad
+ \deg_{\mathrm{int}}(a_{(n)}b)
+   =\deg_{\mathrm{int}}a+\deg_{\mathrm{int}}b+n.
+\]
+For a homogeneous state of internal degree \(j\), the coefficient
+\(a(k)\) has total current degree \(j+k\).
+
+\begin{theorem}[Conformal character]\label{thm:main}
+For every finite simple loopless graph \(Q\), the coefficient Lie
+algebra of \(R\) is \(L^+(Q)\). For every nonzero
+\(\bb\in\NN^I\), the module \(R_\bb\) is finite free over
+\(\kk[D]\), and
+\begin{equation}\label{eq:main}
+ \Hilb(R_\bb/DR_\bb;q)=A_{Q,\bb}(q).
+\end{equation}
+Consequently, for every integer \(d\),
+\begin{equation}\label{eq:main-dim}
+ \dim L^+(Q)_{\bb,d}=A_{Q,\bb}(1).
+\end{equation}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main} is completed in the section on
+PBW and Hua's identity. Its application to the original enlarged current
+algebra and to weighted projective lines follows afterward.
+
+\section{Ordinary wheel polynomials}\label{sec:wheel}
+
+For a dimension vector \(\bb\), introduce commuting variables \(z_{i,a}\),
+\(1\le a\le\beta_i\), and put
+\[
+ N=|\bb|=\sum_i\beta_i,\qquad
+ E=\sum_{\{i,j\}\in E_Q}\beta_i\beta_j,\qquad
+ W_\bb=\prod_i\mathfrak S_{\beta_i},\qquad
+ S_\bb=\kk[z_{i,a}]^{W_\bb}.
+\]
+The occurrence graph has a vertex for every labelled variable
+\(z_{i,a}\) and an edge for every pair of occurrences whose colors
+are adjacent. Thus \(N\) and \(E\) are its numbers of vertices and
+edges. The symmetric group \(\mathfrak S_{\beta_i}\) permutes the
+variables of color \(i\), and \(S_\bb\) is the invariant polynomial
+ring. Put
+\[
+ (t;t)_m=\prod_{a=1}^m(1-t^a)\quad(m\ge0).
+\]
+
+\begin{definition}
+Let \(\WW_\bb\subset S_\bb\) consist of those polynomials that vanish
+whenever two distinct variables of one color and one variable of an
+adjacent color are all equal. Both choices of the repeated endpoint
+color are imposed for every graph edge. These are the ordinary mixed
+triple-wheel conditions.
+\end{definition}
+
+For \(\alpha+\gamma=\bb\), a same-color coset shuffle is an
+allocation of the labelled variables to two sets having \(\alpha_i\)
+and \(\gamma_i\) variables of color \(i\), with order inside each
+set ignored. Define the shuffle product on
+\(\SSS=\bigoplus_\bb S_\bb\) by multiplying
+two factors, inserting one factor \(z_{j,b}-z_{i,a}\) for each oriented
+edge \(i\to j\) whose occurrences belong to different factors, and
+summing over the same-color coset shuffles. The chosen oriented
+difference is used regardless of which factor contains its source.
+Denote this product by \(\star\). It is commutative and associative: an allocation to three
+factors counts every cross-factor edge once in either association.
+
+\begin{lemma}\label{lem:wheel-closure}
+The sum \(\WW=\bigoplus_\bb\WW_\bb\) is a shuffle subalgebra.
+For any \(\bb\) and \(f\in S_\bb\), it contains
+\[
+ M_\bb(f)=\Delta_\bb^2f,\qquad
+ \Delta_\bb=\prod_i\prod_{a<b}(z_{i,a}-z_{i,b}).
+\]
+\end{lemma}
+\begin{proof}
+The squared same-color Vandermonde vanishes on every forbidden
+triple. In a shuffle summand a forbidden triple is either contained in
+one factor, where that factor vanishes, or split between factors,
+where at least one of its two adjacent-color edges is a vanishing
+cross factor. This argument is termwise and works for any number of
+factors.
+\end{proof}
+
+A partition of \(n\ge0\) is a nonincreasing finite sequence of
+positive integers summing to \(n\); the partition of zero is empty.
+Its size \(|\lambda|\) is the sum of its parts, its length
+\(\ell(\lambda)\) is their number, and
+\(m_a(\lambda)=\#\{r:\lambda_r=a\}\) for \(a\ge1\).
+Missing parts are zero. The conjugate partition has parts
+\(\lambda'_a=\#\{r:\lambda_r\ge a\}\).
+For partitions of the same integer, \(\lambda\) dominates \(\mu\)
+if \(\sum_{r\le k}\lambda_r\ge\sum_{r\le k}\mu_r\) for every
+\(k\ge1\); \(\mu\le\lambda\) denotes this relation.
+Zero parts in a cluster-size list are discarded before comparison.
+For multipartitions, dominance is imposed in every color.
+
+\subsection{The mixed collision exponent}
+
+\begin{lemma}\label{lem:mixed}
+Let \(F\) be separately symmetric in \(s\) variables of color \(i\)
+and \(t\) variables of an adjacent color \(j\), and satisfy both mixed
+triple wheels. A nonzero such polynomial has degree at least
+\[
+ st-\min(s,t).
+\]
+Moreover, after fusing the two groups to \(X\) and \(Y\), its value is
+divisible by \((X-Y)^{st-\min(s,t)}\). Additional variables may be retained
+as polynomial parameters.
+\end{lemma}
+\begin{proof}
+The degree assertion is proved by induction on \(\min(s,t)\), with
+zero-size groups as the base. Restrict one \(i\)-variable and one
+\(j\)-variable to a common parameter \(z\).
+
+If the restriction is zero, symmetry implies that \(F\) is divisible
+by every one of the \(st\) distinct cross differences. This gives a
+stronger degree bound. Otherwise the restricted polynomial is
+divisible by
+\[
+ B=\prod_{a<s}(x_a-z)\prod_{b<t}(y_b-z),
+\]
+because setting any remaining variable to \(z\) makes a forbidden
+triple. Dividing by \(B\) preserves the wheels on the remaining
+variables: on a generic remaining triple locus, \(B\) is not
+identically zero. Over the field of the other parameters the
+induction hypothesis applies to the quotient. The resulting bound is
+\[
+ (s+t-2)+(s-1)(t-1)-\min(s-1,t-1)=st-\min(s,t).
+\]
+
+To obtain the fusion order, expand around a common center \(Y\).
+Every homogeneous component in the displacement variables still
+satisfies the wheel identities. Components of degree below
+\(st-\min(s,t)\) therefore vanish. Set all \(i\)-displacements to \(X-Y\)
+and all \(j\)-displacements to zero. The asserted divisibility follows.
+\end{proof}
+
+\subsection{The same-color Gordon exponent}
+
+\begin{lemma}\label{lem:same}
+Suppose that \(F\) is symmetric in \(n=s+t\) selected variables,
+where \(s\ge t\ge1\). Suppose its two-cluster specializations of
+multiplicities \((r,n-r)\) vanish whenever that partition strictly
+dominates \((s,t)\). Then
+\[
+ F(X^s,Y^t)
+\]
+is divisible by \((X-Y)^{2t}\). External variables may be treated as
+parameters.
+\end{lemma}
+\begin{proof}
+Write \(X=Y+u\), and for integral \(0\le r\le n\) expand
+\[
+ F((Y+u)^r,Y^{n-r})=\sum_{d\ge0}C_d(r)u^d.
+\]
+For fixed \(d\), symmetry and Taylor expansion at the all-\(Y\)
+diagonal express \(C_d(r)\) as a linear combination of
+\(\binom r\ell\) with \(0\le\ell\le d\): an order-\(d\) Taylor term
+involves at most \(d\) distinct variables. More explicitly, a symmetric
+monomial indexed by a partition \(\nu\) of \(d\), of length \(\ell\),
+contributes a scalar multiple of
+\(\ell!\binom r\ell/\prod_a m_a(\nu)!\); the constant term is handled
+separately. Hence \(C_d(r)\) is the restriction of a polynomial of
+degree at most \(d\).
+
+By the hypothesis it vanishes at the \(2t\) distinct values
+\[
+ 0,1,\ldots,t-1,\qquad s+1,s+2,\ldots,n.
+\]
+For \(d<2t\), it is therefore identically zero. In particular
+\(C_d(s)=0\), which gives the required order of vanishing.
+\end{proof}
+
+\subsection{The Gordon filtration and its upper image}
+
+A multipartition \(\la=(\lambda_i)_{i\in I}\) of \(\bb\) assigns
+a partition of \(\beta_i\) to each color \(i\). Its weight is the
+vector \(|\la|=(|\lambda_i|)_i=\bb\).
+The rows give clusters of same-color variables of sizes
+\(\lambda_{i,r}\), with centers \(X_{i,r}\). Let \(\ev_\la\) be
+the corresponding fusion map, and set
+\[
+ A_\la=\kk[X_{i,r}]^{\prod_{i,k}\mathfrak S_{m_{i,k}}},
+ \qquad m_{i,k}=\#\{r:\lambda_{i,r}=k\}.
+\]
+Define
+\begin{align}
+\Delta_\la={}&
+ \prod_i\prod_{r<s}
+ (X_{i,r}-X_{i,s})^{2\min(\lambda_{i,r},\lambda_{i,s})}
+ \notag\\[-2pt]
+&{}\cdot\prod_{i\to j}\prod_{r,s}
+ (X_{j,s}-X_{i,r})^{
+ \lambda_{i,r}\lambda_{j,s}-\min(\lambda_{i,r},\lambda_{j,s})}.
+\label{eq:leading-divisor}
+\end{align}
+This polynomial is invariant under permutations of equal-size rows.
+For arbitrary partitions write
+\[
+ \langle\lambda,\mu\rangle=\sum_{r,s}\min(\lambda_r,\mu_s),\qquad
+ q(\la)=\sum_i\langle\lambda_i,\lambda_i\rangle
+ -\sum_{\{i,j\}\in E_Q}\langle\lambda_i,\lambda_j\rangle.
+\]
+Directly counting the factors gives
+\begin{equation}\label{eq:divisor-degree}
+ \deg\Delta_\la=E-N+q(\la).
+\end{equation}
+
+List the multipartitions of \(\bb\) as
+\(\la^{(1)},\ldots,\la^{(M)}\), in a total order extending
+decreasing componentwise dominance. Define
+\[
+ K_a=\bigcap_{b<a}\ker(\ev_{\la^{(b)}}|_{\WW_\bb})
+ \quad(1\le a\le M+1),\qquad
+ \operatorname{gr}_{\la^{(a)}}\WW_\bb=K_a/K_{a+1}.
+\]
+Here \(K_1=\WW_\bb\). The all-singleton multipartition comes
+last and its evaluation is the identity, so \(K_{M+1}=0\).
+Evaluation at \(\la^{(a)}\) identifies this quotient with its
+image on \(K_a\).
+
+If \(F\) is in the step indexed by \(\la\), every strictly
+dominating evaluation vanishes. Replacing two selected rows by a
+more dominant two-row partition remains strictly dominant after
+sorting all rows. Lemma~\ref{lem:same} thus supplies every same-color
+factor in \eqref{eq:leading-divisor}. Lemma~\ref{lem:mixed}
+supplies every adjacent-color factor. Distinct unordered cluster
+pairs give nonassociate irreducible linear forms. Consequently the
+whole product divides the evaluation in the full polynomial ring of
+cluster centers. Since both the evaluation and the divisor are invariant,
+the quotient is invariant as well, by the domain property. Thus
+\begin{equation}\label{eq:upper}
+ \operatorname{gr}_{\la}\WW_\bb\ \hookrightarrow\ \Delta_\la A_\la.
+\end{equation}
+
+\subsection{Ferrers columns give every leading term}
+
+Put \(L=\max_i\lambda_{i,1}\), with \(L=0\) for the empty
+multipartition. The column vectors of \(\la\) are
+\[
+ c_i^{(\ell)}=\#\{r:\lambda_{i,r}\ge\ell\},\qquad 1\le\ell\le L.
+\]
+For arbitrary separately symmetric decorations \(f_\ell\) form
+\[
+ P_\la(f_1,\ldots,f_L)=
+ M_{\mathbf c^{(1)}}(f_1)\star\cdots\star
+ M_{\mathbf c^{(L)}}(f_L).
+\]
+This lies in \(\WW_\bb\) by Lemma~\ref{lem:wheel-closure}.
+
+At another fusion \(\ev_{\boldsymbol\mu}\), a nonzero shuffle
+summand can place at most one occurrence from any same-color
+cluster in a column factor. For each color this gives a \(0/1\)
+matrix with row sums \(\mu_{i,r}\) and column sums
+\(\lambda_i'(\ell)\). The sum of its first \(k\) row sums is at most
+\[
+ \sum_\ell\min(k,\lambda_i'(\ell))
+   =\sum_{r\le k}\lambda_{i,r}.
+\]
+Thus a surviving evaluation requires
+\(\boldsymbol\mu\le\la\). It follows that \(P_\la\) lies in
+the required filtration step, for any chosen total extension.
+
+For \(\boldsymbol\mu=\la\), the \(0/1\) matrix is unique.
+Column one has height equal to the number of nonempty rows and must
+meet every such row. After deleting it, the same argument applies
+to column two, and continues. Its entries are therefore precisely
+\[
+ a_{r,\ell}=1\quad\Longleftrightarrow\quad \ell\le\lambda_{i,r}.
+\]
+Two rows of sizes \(s,t\) occur together in \(\min(s,t)\)
+columns. This produces exponent \(2\min(s,t)\) for a same-color
+pair. An adjacent-color pair has \(st\) total endpoint pairs, of
+which exactly \(\min(s,t)\) lie in the same column. This produces
+the other exponent in \eqref{eq:leading-divisor}. Every surviving
+summand has the same oriented factors and the same decoration.
+Each labelled row of size \(\lambda_{i,r}\) admits
+\(\lambda_{i,r}!\) bijections with its occupied columns.
+The choices are independent over all rows. Therefore
+\begin{equation}\label{eq:ferrers-leading}
+ \ev_\la P_\la
+ =\left(\prod_{i,r}\lambda_{i,r}!\right)\Delta_\la
+   \prod_\ell f_\ell(X_{i,r}:\lambda_{i,r}\ge\ell).
+\end{equation}
+
+It remains to see that the decorations in \eqref{eq:ferrers-leading}
+span \(A_\la\). For each color let
+\[
+ U_\ell=\{r:\lambda_{i,r}\ge\ell\},\qquad
+ B_k=U_k\setminus U_{k+1}.
+\]
+For a finite set of rows \(U\), define the elementary symmetric
+functions \(e_d(U)\) by
+\[
+ \prod_{r\in U}(1+vX_{i,r})=\sum_{d=0}^{|U|}e_d(U)v^d.
+\]
+Thus \(e_0(U)=1\), and \(e_d(U)=0\) for \(d>|U|\).
+Since \(U_k=B_k\sqcup U_{k+1}\), comparison of coefficients gives
+\[
+ e_d(B_k)=e_d(U_k)-\sum_{a=0}^{d-1}e_a(B_k)e_{d-a}(U_{k+1}).
+\]
+Induction on \(d\) expresses every elementary symmetric function
+on \(B_k\) in the nested-set symmetric rings. The nested-set symmetric rings therefore generate
+the invariant ring for the equal-row-size groups. A product of their
+elements is exactly a decoration in \eqref{eq:ferrers-leading};
+several decorations on the same column can be multiplied together.
+Taking linear combinations realizes every element of
+\(\Delta_\la A_\la\).
+
+\begin{theorem}[Ordinary Gordon--Ferrers character]\label{thm:gordon}
+The inclusion \eqref{eq:upper} is an equality for every
+multipartition. In particular,
+\begin{equation}\label{eq:wheel-character}
+ \Hilb(\WW_\bb;t)=
+ \sum_{\la\vdash\bb}
+ \frac{t^{E-N+q(\la)}}{\prod_{i,k}\Poch{m_{i,k}}}.
+\end{equation}
+The shuffle algebra \(\WW\) is generated by all one-column
+elements \(M_\bb(f)=\Delta_\bb^2f\).
+\end{theorem}
+\begin{proof}
+The upper inclusion and lower construction prove the
+associated-graded assertion.
+The Hilbert series of \(A_\la\) is
+\(\prod_{i,k}\Poch{m_{i,k}}^{-1}\). Finally, successive leading-term
+elimination along the finite filtration expresses every wheel
+polynomial in the column generators. All steps preserve polynomial
+degree.
+\end{proof}
+
+\section{The free vertex functional model}\label{sec:free}
+
+On \(\ZZ^I\), extend the following values bilinearly to a symmetric
+integral form \(B\):
+\[
+ B(\ee_i,\ee_i)=0,\quad
+ B(\ee_i,\ee_j)=-1\ \text{on an edge},\quad
+ B(\ee_i,\ee_j)=0\ \text{otherwise}.
+\]
+Every self-pairing \(B(\alpha,\alpha)\), \(\alpha\in\ZZ^I\), is even.
+The diagonal of \(B\) is zero. The generator locality is zero on the
+diagonal and nonedges and one on an edge.
+
+For \(\alpha,\gamma\in\ZZ^I\) and the fixed orientation put
+\[
+ \ve(\alpha,\gamma)=
+ (-1)^{\sum_{i\to j}\alpha_i\gamma_j}.
+\]
+It is a bicharacter, and
+\[
+ \frac{\ve(\alpha,\gamma)}{\ve(\gamma,\alpha)}
+ =(-1)^{B(\alpha,\gamma)}.
+\]
+Twisting homogeneous products by this cocycle identifies the
+\((-1)^B\)-braided convention with the ordinary all-even convention.
+Translation has root degree zero, and is unchanged. The twist
+preserves universal objects, ideals generated by homogeneous zero
+relations, and the enveloping adjunction.
+
+We use the free-vertex construction of
+Dotsenko--Mozgovoy \cite[Sections 4.2--4.5, Proposition 4.13,
+Lemma 5.2 and Proposition 5.3]{DM}. To match its quiver convention,
+take the auxiliary symmetric quiver with one loop at every vertex
+and one arrow in each direction on each original edge. Its Euler
+form is \(B\). 
+
+Give the vacuum energy zero and each simple state energy one.
+Translation raises energy by one, and a vertex product satisfies
+\(\operatorname{en}(a_{(n)}b)=\operatorname{en}(a)+\operatorname{en}(b)-n-1\).
+Thus a conformal state of internal degree \(j\) has energy \(1-j\).
+For a fixed root \(\bb\), write \(P_{\bb,w}\) for the energy-\(w\)
+piece of the free vertex algebra \(P=\Uv(C)\). The symbols \(N,E\)
+retain their occurrence-count meanings from Section~\ref{sec:wheel}.
+
+\begin{proposition}[Free functional model]\label{prop:free}
+The free vertex algebra with these localities is \(\Uv(C)\).
+Its root-\(\bb\) restricted dual is \(S_\bb\). If \(\xi\) is a
+graded functional, its matrix coefficient of the simple fields is
+the appropriate iterated Laurent expansion of
+\begin{equation}\label{eq:free-function}
+ \frac{F_\xi(z)}{H_\bb(z)},\qquad
+ H_\bb(z)=\prod_{i\to j}\prod_{a,b}(z_{j,b}-z_{i,a}),
+\end{equation}
+with the denominator orientation displayed above. The map \(\xi\mapsto F_\xi\)
+is a bijection onto all separately symmetric polynomials.
+\end{proposition}
+
+\begin{proof}
+The nonnegative-locality construction identifies $P$ with the vacuum
+module
+\[
+ U(L)\otimes_{U(L_+)}\kk,
+\]
+where $L$ has generators $e_i(m)$, $m\in\mathbb Z$, and precisely the
+relations
+\[
+ \sum_{s=0}^{N_{ij}}(-1)^s\binom{N_{ij}}s
+       [e_i(m-s),e_j(l+s)]=0.
+\]
+Here $N_{ij}\in\{0,1\}$ is the stated locality and $L_+$ is generated
+by the modes with nonnegative index.  The fields are restricted on this
+vacuum module, and translation is $D e_i(m)=-m e_i(m-1)$.
+The coefficient-algebra and enveloping identifications are
+\cite[\S4.4.3 and Proposition 4.13]{DM}, including zero localities.  The proof of the coefficient identification uses
+\[
+ \sum_{s=0}^{N_{ij}}(-1)^s\binom{N_{ij}}s\binom{m-s}{r}=0
+ \quad(0\le r<N_{ij}),
+\]
+and therefore applies to all integral mode indices.
+
+Fix a block-ordered sequence of colors of multiplicities $\bb$.
+Initially allow any linear functional on the homogeneous space
+$P_{\bb,w}$; extend it by zero to other root degrees and energies.
+Multiply its simple-field matrix coefficient by $H_\bb$.
+The locality identities permit adjacent reordering after multiplication
+by all prescribed pair factors.  The creation axiom shows that the
+result has no negative power of the last variable.  Moving each variable
+to the last position shows that it has no negative power of any variable.
+Homogeneity fixes its total degree to be $w-N+E$, so it is a polynomial.
+Swapping equal-color fields shows separate symmetry, since their locality
+is zero and all fields are even. We normalize the map by
+\(F_\xi=H_\bb\langle\xi,Y(e_{i_1},z_1)\cdots
+Y(e_{i_N},z_N)\mathbf1\rangle\), initially in the iterated field
+with \(|z_1|>\cdots>|z_N|\). Pole clearing makes the resulting
+polynomial independent of the chosen field order with its labelled
+variables retained.
+
+This gives a linear map
+\[
+ F:(P_{\bb,w})^*\longrightarrow
+                 (S_\bb)_{w-N+E}.
+\]
+It is injective.  Indeed, a zero numerator gives a zero matrix coefficient
+because the denominator is invertible in the appropriate iterated
+Laurent field.  Locality then gives zero for every ordering of the same
+simple colors.  Extracting Laurent coefficients makes the functional
+zero on every simple mode word, and those words span $P_\bb$.
+As the target is finite dimensional, this already proves finite
+dimensionality of $P_{\bb,w}$ and the bound $w\ge N-E$.
+
+For surjectivity take $\Lambda=\mathbb Z^I$ with
+$B(e_i,e_i)=0$, $B(e_i,e_j)=-1$ on an edge, and zero otherwise.
+Use the full induced Heisenberg Fock module at each charge:
+\[
+ \mathcal F_\gamma
+ =\Sym\bigl((\Lambda\otimes\kk)\otimes
+                  t^{-1}\kk[t^{-1}]\bigr)|\gamma\rangle.
+\]
+For \(a\in\Lambda\otimes\kk\) and \(n>0\), write \(a_{-n}\)
+for the copy of \(a\otimes t^{-n}\), acting by multiplication.
+The operator \(a_n\) annihilates \(|\gamma\rangle\) and is the
+derivation determined by
+\[
+ [a_n,b_{-m}]=n\delta_{nm}B(a,b),\qquad
+ a_0|\gamma\rangle=B(a,\gamma)|\gamma\rangle.
+\]
+We write \(e_{i,n}=(\ee_i)_n\) for the basis oscillators.
+All positive oscillators commute with each other; each zero mode
+commutes with the nonzero oscillators. These rules retain
+the full polynomial space even when \(B\) is degenerate.
+Let \(\mathbf e^\alpha\) commute with the nonzero oscillators and
+send \(|\gamma\rangle\) to
+\(\ve(\alpha,\gamma)|\alpha+\gamma\rangle\). Define
+\[
+\begin{split}
+ \Gamma^-_\alpha(z)&=\exp\left(\sum_{n>0}\alpha_{-n}z^n/n\right),\qquad
+ \Gamma^+_\alpha(z)=\exp\left(-\sum_{n>0}\alpha_nz^{-n}/n\right),\\
+ Y(|\alpha\rangle,z)&=
+     \Gamma^-_\alpha(z)\Gamma^+_\alpha(z)
+                  \mathbf e^\alpha z^{\alpha_0}.
+\end{split}
+\]
+Here \(z^{\alpha_0}\) multiplies charge \(\gamma\) by
+\(z^{B(\alpha,\gamma)}\). The positive exponential is finite
+on any oscillator polynomial, so these are lower-truncated fields.
+Give the ground state and negative oscillators
+the energies
+\[
+ \operatorname{en}|\gamma\rangle
+ =\sum_i\gamma_i+\tfrac12 B(\gamma,\gamma),
+ \qquad \operatorname{en}(e_{i,-r})=r\quad(r>0).
+\]
+This shifts the ordinary lattice energy by the additive root height:
+the simple ground states have energy one, and the charge-$\bb$
+ground state has energy $N-E$. To check locality, commuting a positive
+exponential past a negative one contributes
+\[
+ \exp\left(-B(\alpha,\gamma)\sum_{n>0}(w/z)^n/n\right)
+                  =(1-w/z)^{B(\alpha,\gamma)}.
+\]
+Together with \(z^{\alpha_0}\), this is the factor
+\((z-w)^{B(\alpha,\gamma)}\). Reversing the fields contributes
+\((-1)^{B(\alpha,\gamma)}\), which is canceled by the ratio of
+their bicharacters. For two simple charges, multiplication by
+\((z-w)^{-B(\ee_i,\ee_j)}\) therefore makes the fields commute.
+The orders are precisely zero and one as prescribed. The lattice
+vertex construction of \cite[Section 4.5]{DM} gives these fields
+on \(\bigoplus_\gamma\mathcal F_\gamma\).
+Universality gives a graded map
+$\theta:P\to\bigoplus_\gamma\mathcal F_\gamma$, sending
+$e_i$ to $|\ee_i\rangle$.
+
+The Heisenberg commutator calculation and creation formula give
+\[
+ H_\bb\,
+ Y(e_{i_1},z_1)\cdots Y(e_{i_N},z_N)|0\rangle
+ =\exp\left(
+     \sum_{i\in I}\sum_{r>0}\frac{e_{i,-r}}r
+                     p_{i,r}(z)\right)|\bb\rangle,
+\]
+where $p_{i,r}(z)=\sum_{a=1}^{\beta_i}z_{i,a}^{r}$.
+For each oriented edge the cocycle sign is \(-1\) exactly when
+the field-order difference is opposite to its factor in \(H_\bb\).
+The two signs cancel, giving the displayed normalization.
+For nonnegative integers \(u_{i,r}\) of finite support, the coefficient
+of the Fock basis vector
+$\prod_{i,r}e_{i,-r}^{u_{i,r}}|\bb\rangle$ is a nonzero scalar times
+$\prod_{i,r}p_{i,r}^{u_{i,r}}$.
+Pull the corresponding dual Fock basis functional back along $\theta$.
+Its numerator is the indicated power-sum monomial.  Power sums generate
+$S_\bb$ in characteristic zero, so $F$ is surjective.  This is the creation-operator argument of \cite[Proposition 5.3]{DM}.
+
+Every homogeneous functional on \(P\) is a Fock pullback by the
+bijection just proved. If \(\theta(v)=0\), all these functionals
+vanish on \(v\), so \(v=0\). Thus \(\theta\) is injective.
+\end{proof}
+For a homogeneous state of energy \(w\), its \(N\)-simple-field
+matrix coefficient has total degree \(w-N\). The denominator in
+\eqref{eq:free-function} has degree \(E\), so
+\begin{equation}\label{eq:energy}
+ \deg F_\xi=w-N+E,\qquad w=\deg F_\xi-E+N.
+\end{equation}
+
+
+The functional identification also respects the coalgebra structure.
+Expand the primitive coproduct of a simple-field word by assigning
+each field to one tensor factor. For a split into roots
+\(\alpha,\gamma\), the denominator ratio is
+\[
+ \frac{H_{\alpha+\gamma}(\mathbf z)}
+ {H_\alpha(\mathbf z_A)H_\gamma(\mathbf z_B)}.
+\]
+It is exactly the fixed-orientation product of the cross-factor
+edge differences. The allocations are the same-color coset shuffles,
+with the stated coset-shuffle normalization. Hence the dual of this
+primitive coproduct is the ordinary shuffle product of Section~\ref{sec:wheel}.
+
+\section{The Serre ideal and wheel conditions}\label{sec:serre}
+
+\subsection{A direct lattice computation}
+
+Use the ground states and negative exponential fixed in the preceding
+section.
+Extend a graded functional on \(P\) linearly to the full Fock
+space in its fixed root and energy. Every correlation coefficient
+below lies in \(P\), so its value is independent of that extension.
+
+The source creation formula, with the cocycle inserted, is
+\[
+ Y(|\alpha\rangle,z)|\gamma\rangle
+ =\ve(\alpha,\gamma)z^{B(\alpha,\gamma)}
+   \Gamma^-_\alpha(z)|\alpha+\gamma\rangle.
+\]
+For an edge \(i\sim j\), both \(B(\ee_i,\ee_j)\) and
+\(B(\ee_i,\ee_i+\ee_j)\) equal \(-1\). Extracting the coefficient
+of \(z^{-1}\) twice gives
+\begin{equation}\label{eq:serre-exponential}
+ e_i{}_{(0)}e_j=\ve(\ee_i,\ee_j)|\ee_i+\ee_j\rangle,\qquad
+ r_{ij}=|2\ee_i+\ee_j\rangle.
+\end{equation}
+
+Fix arbitrary ordered external simple fields of colors
+\(a_1,\ldots,a_s\), with total charge
+\(\bb-2\ee_i-\ee_j\). In the creation exponential for the
+unfused correlation, the selected triple contributes
+\[
+ (\ee_i)_{-n}u^n+(\ee_i)_{-n}v^n+(\ee_j)_{-n}w^n.
+\]
+Setting \(u=v=w\) makes this
+\((2\ee_i+\ee_j)_{-n}w^n\), exactly the contribution of the
+state in \eqref{eq:serre-exponential}. Each external pair factor
+also fuses correctly by the bilinearity identity
+\[
+ B(\ee_a,2\ee_i+\ee_j)=2B(\ee_a,\ee_i)+B(\ee_a,\ee_j).
+\]
+Define \(H_{\mathrm{ext}}\) by deleting from \(H_\bb\) the
+two internal edge factors of the selected triple \emph{before}
+specializing \(u=v=w\). Let \(\iota\) denote the iterated Laurent
+expansion with the field order displayed below. It follows that
+\begin{equation}\label{eq:serre-correlation}
+\begin{split}
+ &\langle\xi,Y(e_{a_1},z_1)\cdots Y(e_{a_s},z_s)
+                 Y(r_{ij},w)\mathbf1\rangle\\
+ &\hspace{15mm}=\iota\!
+ \left(\frac{F_\xi(\mathbf z,w,w,w)}
+ {H_{\mathrm{ext}}(\mathbf z,w,w,w)}\right).
+\end{split}
+\end{equation}
+The specialized denominator is a nonzero product of differences
+between algebraically independent external variables and \(w\).
+The rational-to-iterated-Laurent expansion \(\iota\) is injective.
+Therefore all coefficients in \eqref{eq:serre-correlation} vanish
+if and only if \(F_\xi\) vanishes on this triple wheel.
+
+Equivalently, set \(u=w+y\), \(v=w+x\) in the original rational
+coefficient. Its only internal singular factors are \(x^{-1}y^{-1}\);
+there is no \(x-y\) pole. The remaining factors are units in
+\(\kk(\mathbf z,w)[[x,y]]\). The double zero-product coefficient
+is therefore the undifferentiated numerator evaluation. The lattice
+calculation above verifies this assertion with every external
+context and fixes its formal-expansion meaning.
+
+\subsection{The generated vertex ideal}
+
+Let \(\mathcal I\) be the vertex ideal of \(P=\Uv(C)\) generated by the
+\(r_{ij}\). Let \(M\) be the span of
+\begin{equation}\label{eq:ideal-span}
+ (e_{a_1})_{(n_1)}\cdots(e_{a_s})_{(n_s)}D^m r_{ij},
+ \qquad n_\ell\in\ZZ,\quad m\ge0.
+\end{equation}
+It is stable under simple modes by construction, and under \(D\)
+because \([D,a_{(n)}]=-n a_{(n-1)}\).
+
+If all modes of \(a,b\) preserve \(M\), the iterate identity
+\[
+\begin{split}
+ (a_{(m)}b)_{(n)}v
+ =\sum_{k\ge0}(-1)^k\binom mk\bigl(
+ a_{(m-k)}b_{(n+k)}v
+ -(-1)^m b_{(m+n-k)}a_{(k)}v\bigr)
+\end{split}
+\]
+shows the same for \(a_{(m)}b\). Both sums are finite on each \(v\)
+by lower truncation, including when \(m<0\). Induction on a vertex
+expression in the generators gives stability under all state modes.
+Skew symmetry,
+\[
+ v_{(n)}a=\sum_{k\ge0}
+   \frac{(-1)^{n+k+1}}{k!}D^k(a_{(n+k)}v),
+\]
+provides the other ideal side. This sum is again finite. Thus \(M=\mathcal I\).
+
+The vacuum identity \(Y(r,w)\mathbf1=e^{wD}r\) shows that the
+coefficients in \eqref{eq:serre-correlation} test exactly the
+spanning vectors \eqref{eq:ideal-span}, with the nonzero factors
+\(1/m!\). We have proved
+\[
+ \mathcal I_\bb^\perp\ \longleftrightarrow\ \WW_\bb.
+\]
+
+\begin{proposition}[Serre--wheel comparison]\label{prop:serre}
+The restricted dual of \(\Uv(R)_\bb\) is precisely \(\WW_\bb\),
+with the energy shift \eqref{eq:energy}.
+\end{proposition}
+\begin{proof}
+The states \(r_{ij}\) lie in the primitive conformal subspace
+\(C\subset\Uv(C)\). By the enveloping adjunction, maps from
+\(P/\mathcal I\) to a vertex algebra are exactly conformal maps from \(C\)
+killing the \(r_{ij}\). Hence \(P/\mathcal I\simeq\Uv(C/J)=\Uv(R)\).
+Proposition~\ref{prop:envelope} injects \(R\) into \(\Uv(R)\).
+Combining this exact quotient with the full annihilator calculation
+proves the result.
+\end{proof}
+
+\section{Coefficient relations and finite freeness}
+
+\subsection{The coefficient ideal}
+
+The fixed nonnegative-locality construction in
+\cite[Proposition 4.13]{DM} identifies \(\Coeff(C)\) with the
+free mode presentation \eqref{eq:comm}--\eqref{eq:shift}.
+For an edge, conformal Jacobi and \([e_i{}_\lambda e_i]=0\)
+give
+\[
+ [e_i{}_\lambda(e_i{}_{(0)}e_j)]
+   =[e_i{}_\mu(e_i{}_{(0)}e_j)]
+\]
+in independent variables \(\lambda,\mu\). This bracket is therefore
+constant, with value \(r_{ij}\).
+The coefficient bracket formula gives
+\[
+ [e_i(k),[e_i(l),e_j(m)]]=r_{ij}(k+l+m).
+\]
+Thus the all-mode Serre family is exactly the full coefficient
+family of the single field \(r_{ij}\).
+
+Let \(K\) be the Lie ideal generated by those
+coefficient families. The fields all of whose coefficients belong
+to \(K\) form a conformal ideal. Indeed, for such an \(a\), any
+field \(b\), and fixed total mode \(d\),
+\[
+ [b(m),a(d-m)]
+ =\sum_{n\ge0}\binom mn(b_{(n)}a)(d-n)\in K
+ \qquad(m\in\ZZ).
+\]
+Choose \(h\) so that \(b_{(n)}a=0\) for \(n>h\). Binomial
+inversion gives, for \(0\le n\le h\),
+\[
+ (b_{(n)}a)(d-n)=
+ \sum_{m=0}^n(-1)^{n-m}\binom nm[b(m),a(d-m)]\in K.
+\]
+Indeed, \(\binom nm\binom mk=\binom nk\binom{n-k}{m-k}\),
+and summing \((-1)^{n-m}\binom{n-k}{m-k}\) gives zero unless
+\(k=n\). As \(d\) is arbitrary, this recovers every coefficient
+of every product. Derivatives reindex
+coefficients, and skew symmetry supplies the reverse products.
+Conversely, the image of the conformal ideal generated by \(r_{ij}\)
+is a Lie ideal containing these families. The two ideals coincide.
+The coefficient construction is a cokernel and is right exact, so
+\[
+ \Coeff(R)=L^+(Q).
+\]
+
+\subsection{Finite generation}
+
+Each root component of \(C\), and hence of \(R\), is finitely
+generated over \(\kk[D]\). One elementary proof is induction on
+root height. Choose finite homogeneous \(D\)-spanning sets for
+all lower root degrees. Sesquilinearity
+\[
+ (Da)_{(n)}b=-n a_{(n-1)}b,\qquad
+ a_{(n)}(Db)=D(a_{(n)}b)+n a_{(n-1)}b
+\]
+moves all child derivatives outside. Only finitely many pairs of
+chosen lower-height fields occur, and locality gives finitely many
+nonzero products \(a_{(n)}b\) for each pair. Their union generates the next root component. Modulo \(D\), the
+same identities express every class as a combination of derivative-free
+product trees. Their internal degrees are sums of nonnegative product
+indices, so the coinvariant grading is nonnegative.
+
+\subsection{Freeness}
+
+By the graded structure theorem over \(\kk[D]\), a fixed-root
+component is a finite direct sum of shifted free modules and
+modules \(\kk[D]/D^r\). Its torsion is \(D\)-primary: the
+annihilator of a homogeneous torsion element is homogeneous in a
+one-variable polynomial ring.
+
+A homogeneous conformal state \(a\) of internal degree \(s\) has
+coefficient degree \(\deg a(k)=s+k\). For the free summand
+\(\kk[D]a\), every coefficient reduces, using
+\((D^j a)(k)=(-1)^j k(k-1)\cdots(k-j+1)a(k-j)\),
+to a linear combination of the \(a(k)\), \(k\in\ZZ\).
+They are independent: the map
+\[
+ D^j a\otimes t^k\longmapsto
+       (-1)^j k(k-1)\cdots(k-j+1)t^{k-j}
+\]
+annihilates \((D+\partial_t)(\kk[D]a\otimes\kk[t,t^{-1}])\)
+and sends \(a(k)\) to the distinct monomials \(t^k\).
+There is therefore one vector in every total current degree.
+For a torsion summand \(\kk[D]a/(D^r a)\), the additional
+relations are precisely
+\[
+ (D^r a)(k)=(-1)^r k(k-1)\cdots(k-r+1)a(k-r)=0.
+\]
+The scalar vanishes exactly when \(k=0,\ldots,r-1\), leaving the
+basis \(a(-r),\ldots,a(-1)\). The same coefficient-reduction map,
+now taken modulo the span of all other Laurent monomials, verifies
+their independence. This summand contributes one vector in each
+degree \(s-r,\ldots,s-1\), and zero elsewhere.
+Consequently
+\[
+ \dim L^+(Q)_{\bb,d}
+   =\rk_{\kk[D]}R_\bb+\eta_\bb(d),
+\]
+where \(\eta_\bb\) is nonnegative and finitely supported, and is
+nonzero if any torsion is present.
+
+For arbitrary integers \(s_i\), the generator shift
+\[
+ e_i[k]\longmapsto e_i[k+s_i]
+\]
+preserves all relations in Definition~\ref{def:current} and has
+the opposite shift as inverse. In root degree \(\bb\), it shifts
+loop degree by \(\sum_i\beta_i s_i\). The dimension function is
+therefore periodic with the nonzero period
+\(\gcd_i(\beta_i)\). A finitely supported periodic correction
+must vanish. Hence \(R_\bb\) is finite free and
+\begin{equation}\label{eq:free-rank}
+ \dim L^+(Q)_{\bb,d}=\dim(R_\bb/DR_\bb)
+ \quad\text{for every }d\in\ZZ.
+\end{equation}
+
+\section{PBW and the classical Hua identity}\label{sec:hua}
+
+For \(\bb=(\beta_i)\), let \(x^\bb=\prod_i x_i^{\beta_i}\)
+in commuting formal variables \(x_i\). The operations \(\Exp\) and \(\Log\) are the plethystic
+exponential and logarithm.
+
+The generating functions below lie in
+\(\kk((t))[[x_i:i\in I]]\), completed by positive root height, which is \(|\bb|=\sum_i\beta_i\).
+The Adams operation \(\psi_r\), \(r\ge1\), sends
+\(t\mapsto t^r\), \(x_i\mapsto x_i^r\).
+For series \(f,g\) of positive root degree, with \(\mu(r)\) the number-theoretic
+M\"obius function (zero on integers with a square prime factor and
+\((-1)^a\) on a product of \(a\) distinct primes),
+\[
+ \Exp f=\exp\left(\sum_{r\ge1}\frac{\psi_r(f)}r\right),\qquad
+ \Log(1+g)=\sum_{r\ge1}\frac{\mu(r)}r\,\psi_r(\log(1+g)).
+\]
+At each fixed root degree these operations involve only finitely
+many root partitions and Adams indices. Energy lower bounds may
+depend on the root, which is sufficient for local finiteness.
+The Laurent expansion of rational functions in \(t\) at zero is
+injective and commutes with these operations.
+
+Homogeneous \(\kk[D]\)-generators of \(R_\bb\)
+may be chosen in nonnegative internal degree. A generator
+of internal degree \(j\) has vertex energy \(1-j\), and its
+\(D\)-descendants have energies \(1-j,2-j,\ldots\). Thus
+\[
+ \Hilb_{\mathrm{energy}}(R_\bb;t)
+ =\frac{t}{1-t}\Hilb(R_\bb/DR_\bb;t^{-1}).
+\]
+The negative coefficient Lie algebra is vector-space isomorphic to
+\(R\), and the enveloping vertex algebra is its ordinary universal
+envelope. All states are even after the cocycle twist. PBW gives
+\begin{equation}\label{eq:pbw}
+ \sum_\bb x^\bb
+  \Hilb_{\mathrm{energy}}(\Uv(R)_\bb;t)
+ =\Exp\left[\frac{t}{1-t}
+       \sum_{\bb\ne0}\Hilb(R_\bb/DR_\bb;t^{-1})x^\bb\right].
+\end{equation}
+On the other hand, Proposition~\ref{prop:serre} and
+Theorem~\ref{thm:gordon}, with \eqref{eq:energy}, give
+\begin{equation}\label{eq:gordon-energy}
+ \sum_\bb x^\bb
+  \Hilb_{\mathrm{energy}}(\Uv(R)_\bb;t)
+ =\sum_\la
+  \frac{x^{|\la|}t^{q(\la)}}{\prod_{i,k}\Poch{m_{i,k}}}.
+\end{equation}
+
+The normalization is supplied by
+Hua's identity in \cite[Theorem 6 and Appendix A]{Moz}.
+The partitions \(\nu_i\) in that formula are conjugate to our
+row partitions:
+\[
+ \nu_i=\lambda_i',\qquad
+ \sum_{k\ge1}T((\nu_{i,k})_i)=q(\la),\qquad
+ \nu_{i,k}-\nu_{i,k+1}=m_{i,k}.
+\]
+The middle identity follows from
+\(\min(s,t)=\#\{k\ge1:k\le s,\ k\le t\}\).
+Substituting \(q=t^{-1}\) gives
+\begin{equation}\label{eq:hua}
+ \sum_\la
+  \frac{x^{|\la|}t^{q(\la)}}{\prod_{i,k}\Poch{m_{i,k}}}
+ =\Exp\left[\frac{t}{1-t}
+       \sum_{\bb\ne0}A_{Q,\bb}(t^{-1})x^\bb\right].
+\end{equation}
+The factor \(t/(1-t)\) is \(1/(t^{-1}-1)\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Taking plethystic logarithms in \eqref{eq:pbw}--\eqref{eq:hua} gives
+\[
+ \Hilb(R_\bb/DR_\bb;t^{-1})=A_{Q,\bb}(t^{-1}).
+\]
+This proves
+\eqref{eq:main}. Equation~\eqref{eq:free-rank} then proves
+\eqref{eq:main-dim}. Evaluation at one is taken only after
+identifying the finite polynomials.
+\end{proof}
+
+\section{The enlarged current algebra}\label{sec:full-current}
+
+Schiffmann \cite[Section 1.3]{Sch} and Crawley--Boevey
+\cite[equation (1)]{CB} specify the full enlarged-current algebra.
+We use the mixed central relation in \cite[equation (1)]{CB},
+whose right side carries \(\delta_{ij}\), consistently with the
+ordinary-loop central extension in \cite[Section 1.3]{Sch}.
+
+The same-sign shift relation, if written also for equal colors,
+implies their commutativity by antisymmetry and transfer of the
+integer indices. The nonedge Serre relation has order one.
+Thus the positive presentation is exactly
+\eqref{eq:comm}--\eqref{eq:serre}.
+
+CB's shorter presentation imposes only the repeated zero-mode
+Serre relation. In the full algebra it gives the all-mode one:
+for an edge, apply \(\ad f_i(r)\) to that relation to obtain
+\[
+ 0=[f_i(r),[e_i(0),[e_i(0),e_j(s)]]]
+ =-2[e_i(r),e_j(s)]+2[e_i(0),e_j(r+s)].
+\]
+Thus the adjacent bracket depends only on the total mode.
+In particular,
+\[
+\begin{split}
+ [e_i(k),[e_i(l),e_j(m)]]
+ &=[e_i(k),[e_i(0),e_j(l+m)]]\\
+ &=[e_i(0),[e_i(k),e_j(l+m)]]\\
+ &=[e_i(0),[e_i(0),e_j(k+l+m)]]=0.
+\end{split}
+\]
+The middle equality uses \([e_i(k),e_i(0)]=0\). For a nonedge, applying \(\ad h_i(r)\) to
+\([e_i(0),e_j(s)]=0\) gives \(2[e_i(r),e_j(s)]=0\).
+The negative arguments are identical. This comparison takes place in the full presentation.
+
+The following cyclic module proves the positive-factor embedding.
+
+Write \(\alpha_i\), \(i\in I\), for the basis of the formal root
+lattice and let \(\delta\) be an additional independent basis vector.
+The full current grading is
+\[
+ \deg e_i(r)=\alpha_i+r\delta,\quad
+ \deg f_i(r)=-\alpha_i+r\delta,\quad
+ \deg h_i(r)=r\delta,\quad \deg c=0.
+\]
+Thus \(\beta+d\delta\) denotes the pair consisting of the finite root
+vector \(\beta=\sum_i\beta_i\alpha_i\) and current degree \(d\).
+We identify its coordinate vector with \((\beta_i)_{i\in I}\).
+
+\begin{proposition}[Triangular decomposition]\label{prop:full-embedding}
+Let \(A\) be the Cartan matrix of a finite simple graph and let
+\(L^+(Q)\) be the positive presentation
+\eqref{eq:comm}--\eqref{eq:serre}. Let \(\mathcal L(A)\) be the full
+current presentation with its positive and negative copies and
+\[
+ [h_i(r),h_j(s)]=r a_{ij}\delta_{r+s,0}c,\quad
+ [h_i(r),e_j(s)]=a_{ij}e_j(r+s),\quad
+ [h_i(r),f_j(s)]=-a_{ij}f_j(r+s),
+\]
+\[
+ [e_i(r),f_j(s)]
+ =\delta_{ij}\bigl(h_i(r+s)+r\delta_{r+s,0}c\bigr),
+ \qquad c\text{ central}.
+\]
+Then \(L^+(Q)\to\mathcal L(A)\), \(e_i[r]\mapsto e_i(r)\), is injective.
+Moreover,
+\(\mathcal L(A)=L^-(Q)\oplus H\oplus L^+(Q)\), where \(L^-(Q)\) denotes the negative copy and
+\(H=\bigoplus_{i,r}\kk h_i(r)\oplus\kk c\).
+\end{proposition}
+
+\begin{proof}
+Put \(B=U(L^+(Q))\) and let \(E_i(r)\) act on \(B\) by left
+multiplication by \(e_i[r]\). Let \(H_i(r)\) be the derivation
+\[
+ H_i(r)e_j[s]=a_{ij}e_j[r+s],\qquad H_i(r)1=0.
+\]
+Each positive defining relation is taken to a sum of relations with
+shifted indices, so these derivations are well defined, and
+\[
+ [H_i(r),H_j(s)]=0,\qquad
+ [H_i(r),E_j(s)]=a_{ij}E_j(r+s).
+\]
+On the free associative algebra first define operators recursively by
+\[
+ F_i(r)1=0,\qquad
+ F_i(r)(e_j[s]u)=e_j[s]F_i(r)u-\delta_{ij}H_i(r+s)u.
+\]
+Thus \([F_i(r),E_j(s)]=-\delta_{ij}H_i(r+s)\).
+They preserve the positive relation ideal, as follows.
+For any commutator, Jacobi gives
+\[
+ [F_a(u),[E_i(r),E_j(s)]]
+ =-\delta_{ai}a_{ij}E_j(u+r+s)
+  +\delta_{aj}a_{ji}E_i(u+r+s).
+\]
+This vanishes for a same-color or nonedge relation and cancels for
+a shift relation. Work next modulo those quadratic relations.
+For an edge \(i\sim j\), the commutator with the Serre relation is
+zero unless \(a=i\) or \(a=j\). For \(a=j\) it vanishes by
+same-color commutativity. For \(a=i\) it equals
+\[
+ -2[E_i(u+r+s),E_j(t)]
+ +[E_i(s),E_j(u+r+t)]+[E_i(r),E_j(u+s+t)]=0,
+\]
+by the shift relation. The operators therefore preserve the Serre
+ideal too: for a defining relation \(R\), use
+\(F(Rv)=RF(v)+[F,L_R]v\), and then induct on a left word using
+the recursive formula and the preservation of the ideal by \(H\).
+Thus \(F_i(r)\) are well-defined operators on \(B\).
+
+An operator on \(B\) which commutes with every \(E_i(r)\) and
+kills \(1\) is zero. For the Cartan--negative relation, Jacobi gives
+\[
+ [[H_i(r),F_j(s)]+a_{ij}F_j(r+s),E_k(t)]
+     =\delta_{jk}(a_{ik}-a_{ij})H_j(r+s+t)=0.
+\]
+The operator on the left also annihilates \(1\). Thus
+\[
+ [H_i(r),F_j(s)]=-a_{ij}F_j(r+s).
+\]
+It follows that
+\[
+ [[F_i(r),F_j(s)],E_k(t)]
+ =-\delta_{jk}a_{ji}F_i(r+s+t)
+  +\delta_{ik}a_{ij}F_j(r+s+t).
+\]
+Consequently the negative same-color, nonedge, and shift defects
+commute with all \(E_k(t)\); they kill \(1\), so they vanish.
+For an edge \(i\sim j\), consider
+\([F_i(r),[F_i(s),F_j(t)]]\). Its commutator with \(E_k(u)\)
+vanishes for \(k\notin\{i,j\}\). For \(k=j\) it reduces to a
+same-color commutator of two \(F_i\)'s. For \(k=i\) it is
+\[
+ 2[F_i(r+s+u),F_j(t)]
+ -[F_i(s),F_j(r+t+u)]
+ -[F_i(r),F_j(s+t+u)]=0.
+\]
+The three brackets agree by the negative shift relations just proved.
+The Serre defect kills \(1\), so it is zero. This verifies every
+negative Serre relation.
+We have verified all full current relations on \(B\) under
+\(e_i(r)\mapsto E_i(r)\), \(f_i(r)\mapsto F_i(r)\),
+\(h_i(r)\mapsto H_i(r)\), and \(c\mapsto0\).
+
+The composite \(L^+(Q)\to\mathcal L(A)\to\operatorname{End}B\)
+is left multiplication. Evaluating at \(1\), and using the ordinary
+PBW injection \(L^+(Q)\hookrightarrow U(L^+(Q))\), proves the desired
+positive injection. The negative injection follows from the involution
+\(e_i(r)\leftrightarrow f_i(r)\), \(h_i(r)\mapsto-h_i(r)\),
+\(c\mapsto c\). Its mixed bracket uses
+\(-s\delta_{r+s,0}=r\delta_{r+s,0}\).
+For spanning, Jacobi first shows that the adjoint action of one
+\(f_i(r)\) on a positive word of height \(n>1\) is a sum of
+positive words of height \(n-1\); at height one it lies in \(H\).
+To see the induction, apply the derivation rule to the final bracket
+of the word. If a child has height one, the mixed simple relation
+gives a Cartan element, whose bracket with the other child is again
+positive. Otherwise the induction applies to that child. The
+Chevalley involution gives the reversed statement. Hence
+\(L^-(Q)+H+L^+(Q)\) contains all generators and is stable under
+their adjoint actions, so spans the full algebra. The three summands
+have respectively negative, zero, and positive finite-root support;
+their sum is direct.
+Finally, consider the standard map to
+\((\mathfrak g'_A\otimes\kk[t,t^{-1}])\oplus\kk c\), where \(\mathfrak g'_A\) is the derived Kac--Moody algebra with
+Cartan matrix \(A\), equipped with its invariant form normalized by
+\((e_i,f_i)=1\). The map has central cocycle
+\(r\delta_{r+s,0}(x,y)c\) and sends \(h_i(r)\)
+to the independent elements \(h_i t^r\) and \(c\) to the additional
+central basis vector. This proves the indicated Cartan independence.
+\end{proof}
+
+The zero-mode \(sl_2\) triples act locally nilpotently in the
+adjoint representation: this follows on the generators from Serre,
+same-color commutativity, and the three-step string
+\(f_i(r)\mapsto h_i(r)\mapsto-2e_i(r)\mapsto0\).
+The Leibniz rule gives local nilpotence on every finite Lie word.
+Consequently the automorphism
+\[
+ w_i=\exp(\operatorname{ad}e_i(0))
+      \exp(-\operatorname{ad}f_i(0))
+      \exp(\operatorname{ad}e_i(0))
+\]
+is defined and preserves current degree. It induces the root reflection
+\(s_i\beta=\beta-\langle h_i,\beta\rangle\alpha_i\), where
+\(\langle h_i,\beta\rangle=\sum_j a_{ij}\beta_j\).
+In particular,
+\[
+ \dim\mathcal L(A)_{\beta+d\delta}
+ =\dim L^+(Q)_{\beta,d}=A_{Q,\beta}(1)
+ \quad(0\ne\beta\in\mathbb N^I),
+\]
+by Theorem~\ref{thm:main}.
+
+The reflection acts on the formal root lattice as follows.
+If \(x\) has degree \((\beta,d)\), every term of \(w_i x\) has
+degree \((\beta+n\alpha_i,d)\). Since \(w_i h_i(0)=-h_i(0)\),
+its \(h_i(0)\)-weight is \(-\langle h_i,\beta\rangle\).
+Hence \(\langle h_i,\beta\rangle+2n
+=-\langle h_i,\beta\rangle\), forcing
+\(n=-\langle h_i,\beta\rangle\). Thus
+\(w_i(\mathcal L(A)_{\beta,d})
+=\mathcal L(A)_{s_i\beta,d}\).
+
+\section{Weighted projective lines}\label{sec:wpl}
+
+\subsection{The category and its root lattice}
+
+Let \(\mathbf p=(p_1,\ldots,p_k)\), \(p_i\ge1\), and let
+\(\boldsymbol\lambda=(\lambda_1,\ldots,\lambda_k)\) be distinct
+rational points of \(\mathbb P^1\). Let
+\(\mathbb X=\mathbb X_{\mathbf p,\boldsymbol\lambda}\) be
+the standard split Geigle--Lenzing weighted projective line:
+the coarse curve is \(\mathbb P^1\), the marked points are
+distinct and rational over the finite base field, and the weights
+are fixed positive integers (weights one may be omitted).
+We count \emph{isomorphism classes} that remain indecomposable
+after algebraic closure. We include all underlying vector-bundle
+splitting types and all integer degrees. 
+
+The GL category has the following
+graded-ring definition. Let \(\mathbb L(\mathbf p)\) be the abelian
+group generated by \(\mathbf c,\mathbf x_1,\ldots,\mathbf x_k\),
+with relations \(p_i\mathbf x_i=\mathbf c\). Choose a nonzero linear
+form \(\ell_i(u,v)\) vanishing at the mark \(\lambda_i\), and set
+\[
+ S=\frac{K[u,v,x_1,\ldots,x_k]}
+             {(x_i^{p_i}-\ell_i(u,v):1\le i\le k)},\qquad
+ \deg u=\deg v=\mathbf c,\quad\deg x_i=\mathbf x_i.
+\]
+Here \(K\) is the base field. The category
+\(\operatorname{Coh}(\mathbb X)\) is the category of finitely generated
+\(\mathbb L(\mathbf p)\)-graded \(S\)-modules with degree-zero
+morphisms, modulo its Serre subcategory of modules finite-dimensional
+over \(K\). This is the convention of \cite{GL,CB}.
+
+The split marked configuration must exist over the specified field:
+\(k\) distinct rational marks require \(k\le q+1\). Subject to
+this input condition the count applies to each finite field, rather
+than only to sufficiently large characteristic. There is no need to
+invert the weights in the GL category. Locally, insertion of a weight
+\(p\) is described by graded modules over
+\(\mathcal O_U[t]/(t^p-s)\), with \(\deg t=1\) in
+\(\ZZ/p\ZZ\). Their component maps form a \(p\)-cycle whose
+product is multiplication by the local parameter \(s\). On vector
+bundles, intermediate lattices give a filtration of the fiber.
+More explicitly, after identifying the components over the
+fraction field, one obtains lattices
+\(sV=L_0\subseteq L_1\subseteq\cdots\subseteq L_p=V\).
+Reduction modulo \(sV\) gives a flag. Conversely, lift a flag to
+these inverse-image lattices; multiplication by \(t\) is given by
+the successive inclusions and, on closing the cycle, by multiplication
+by \(s\). Every cyclic product is multiplication by \(s\).
+An adapted basis of the flag splits the resulting graded module into
+graded free rank-one summands. A morphism commutes with the cycle maps
+exactly when the underlying bundle morphism preserves the flag.
+This construction and its inverse glue and commute with field
+extension; they use neither division by \(p\) nor roots of unity. 
+
+The Grothendieck group \(K_0(\operatorname{Coh}\mathbb X)\)
+is generated by sheaf classes modulo the relations from short exact
+sequences. Its effective cone consists of classes represented by
+coherent sheaves. We write
+\(\chi([E],[F])=\dim\operatorname{Hom}(E,F)-\dim\operatorname{Ext}^1(E,F)\)
+for its Euler form. For a nonzero effective class \(\alpha\),
+\(A_{\mathbb X,\alpha}(q)\) counts absolutely indecomposable
+isomorphism classes over \(\mathbb F_q\), whenever the split marked
+configuration exists. A counting polynomial means one polynomial
+giving these counts over all such finite fields and their extensions.
+Put \(\LL\mathfrak g=\mathcal L(A)\), the enlarged current algebra
+defined above for the star, and let \(\delta\) denote its formal
+current-degree basis vector, also identified with the ordinary
+torsion-sheaf class in \(K_0\). Thus \(\alpha_i\) is the formal
+simple-root class at vertex \(i\), and
+\((\LL\mathfrak g)_{\beta+d\delta}\) is its joint homogeneous
+piece, including the Cartan piece for \(\beta=0\).
+The positive roots of this enlarged algebra are its nonzero
+root-support classes lying in the effective cone.
+
+The identification with the star-current lattice is fixed by
+\([\mathcal O]=\alpha_*\), by
+\([\mathcal O(d\mathbf c)]=\alpha_*+d\delta\), and by assigning
+the exceptional simples the classes
+\(\alpha_{i,1},\ldots,\alpha_{i,p_i-1}\) and
+\(\delta-\sum_{j=1}^{p_i-1}\alpha_{i,j}\).
+The class of a simple at an ordinary rational point is \(\delta\).
+These classes and relations define the correspondence used in
+\cite[Section 1]{CB}.
+
+The star graph has a central vertex \(*\) and a leg of length \(p_i-1\)
+at the \(i\)-th mark. A quasi-parabolic bundle is an ordinary vector bundle \(E\) on
+\(\mathbb P^1\) with flags
+\(E|_{\lambda_i}=E_{i,0}\supseteq E_{i,1}\supseteq\cdots
+\supseteq E_{i,p_i}=0\). Crawley--Boevey's correspondence gives
+\[
+ [E]=\bb+(\deg E)\delta,\qquad
+ \beta_*=\rk E,\quad \beta_{i,j}=\dim E_{i,j},
+\]
+with
+\[
+ \beta_*\ge\beta_{i,1}\ge\cdots\ge\beta_{i,p_i-1}\ge0.
+\]
+Write \(m_{i,j}=\beta_{i,j-1}-\beta_{i,j}\), with
+\(\beta_{i,0}=r=\beta_*\) and \(\beta_{i,p_i}=0\).
+The Euler self-pairing is
+\[
+ \chi(\alpha,\alpha)
+       =\frac{(2-k)r^2+\sum_{i,j}m_{i,j}^2}{2}=T(\bb).
+\]
+Indeed, the sheaf of flag-preserving endomorphisms is the kernel of
+the surjection from \(\operatorname{End}(E)\) to the sum of the
+fiber endomorphism quotients at the marks. At mark \(i\) that quotient
+has dimension \(\sum_{a<b}m_{i,a}m_{i,b}
+=(r^2-\sum_jm_{i,j}^2)/2\). The underlying endomorphism bundle has
+degree zero and rank \(r^2\), so its Euler characteristic on
+\(\mathbb P^1\) is \(r^2\). Subtraction gives the first formula.
+Substituting \(m_{i,j}=\beta_{i,j-1}-\beta_{i,j}\) and expanding
+the squares gives the Tits form. The local graded-free description
+identifies Hom and Ext with the zeroth and first cohomology of this
+endomorphism sheaf, so this calculation is the GL Euler pairing.
+
+Thus every positive-rank indecomposable lies in the nonnegative
+root-coordinate range of Theorem~\ref{thm:main}, with arbitrary
+integer current mode.
+
+Here \(\deg E\) is the degree of the underlying ordinary bundle on
+\(\mathbb P^1\). It differs from the normalized GL degree: for
+\(p=\operatorname{lcm}_i(p_i)\), taking \(p=1\) when there are
+no marks,
+\[
+ \deg_{\mathrm{GL}}(\bb+d\delta)
+   =pd+\sum_{i,j}\frac{p}{p_i}\,\beta_{i,j}.
+\]
+
+
+\subsection{Effective classes}
+
+The effective cone is generated by
+\[
+ \alpha_*+d\delta\ (d\in\ZZ),\quad \delta,\quad
+ \alpha_{i,j},\quad \delta-\sum_{j=1}^{p_i-1}\alpha_{i,j}.
+\]
+If some weight exceeds one, the effective cone contains positive-rank classes outside the strict flag region.
+For such a class put \(r=\beta_*\), set \(\beta_{i,0}=r\), \(\beta_{i,p_i}=0\), and
+\(m_{i,j}=\beta_{i,j-1}-\beta_{i,j}\). A leg reflection swaps
+\(m_{i,j}\) and \(m_{i,j+1}\), preserving \(r\).
+If a finite Kac--Moody root with \(r>0\) had a negative jump,
+leg reflections could move that jump to the final position. The
+reflected root would have positive central coordinate but negative
+terminal coordinate, contradicting the fact that every root is
+positive or negative. Thus every positive-rank root is strict.
+
+Consequently an effective positive-rank class outside the strict
+region has no indecomposable and has zero enlarged-current root
+space. If its finite coordinates have both signs this also follows
+from the triangular decomposition; if they are nonnegative it
+follows from Theorem~\ref{thm:main} and ordinary quiver root support.
+
+
+\subsection{Counting formulas and the constant term}
+
+The cases with at most two effective marks are handled directly in
+the next subsection. For the remaining cases we specify the
+symmetric-function normalization used in the counting formula.
+
+For an alphabet \(X\), put \(p_n(X)=\sum_a X_a^n\), \(n\ge1\).
+For a partition \(\rho\), write \(p_\rho=\prod_a p_{\rho_a}\) and
+\(z_\rho=\prod_{n\ge1}n^{m_n(\rho)}m_n(\rho)!\), where
+\(m_n(\rho)\) counts parts equal to \(n\). The Hall pairing is
+\(\langle p_\rho,p_\sigma\rangle=\delta_{\rho\sigma}z_\rho\).
+The complete symmetric functions are defined by
+\[
+ \sum_{n\ge0}h_n(X)v^n
+   =\exp\left(\sum_{n\ge1}p_n(X)v^n/n\right),\qquad
+ h_\rho=\prod_a h_{\rho_a}.
+\]
+Pairings on distinct alphabets are multiplied.
+For a cell \(s\) of a partition diagram, its arm length \(a(s)\)
+and leg length \(l(s)\) are the numbers of cells to its right and
+below. Let \(\widetilde H_\rho(X;u,v)\) be the modified Macdonald
+polynomial in the normalization of \cite[Section 2.1.1]{HLRV2}.
+Let \(m_\rho\) be the sum of distinct monomials whose nonzero
+exponents are the parts of \(\rho\). Explicitly, \(P_\rho(X;u,v)\)
+is the basis over \(\kk(u,v)\) characterized by orthogonality and
+\(P_\rho=m_\rho+\sum_{\sigma<\rho}c_{\rho\sigma}(u,v)m_\sigma\),
+where \(<\) is strict dominance, for
+\[
+ \langle p_\rho,p_\sigma\rangle_{u,v}
+ =\delta_{\rho\sigma}z_\rho
+       \prod_a\frac{1-u^{\rho_a}}{1-v^{\rho_a}},
+\]
+put \(J_\rho=\prod_{s\in\rho}(1-u^{a(s)}v^{l(s)+1})P_\rho\) and
+\[
+ \widetilde H_\rho(X;u,v)
+ =v^{\sum_a(a-1)\rho_a}
+       J_\rho[X/(1-v^{-1});u,v^{-1}].
+\]
+Bracket substitution
+\(X/(1-v^{-1})\) sends \(p_n(X)\) to \(p_n(X)/(1-v^{-n})\).
+For independent alphabets \(X_1,\ldots,X_k\) define
+\[
+ \Omega(z,w;T)=\sum_\rho T^{|\rho|}
+ \frac{\prod_{i=1}^k\widetilde H_\rho(X_i;z^2,w^2)}
+ {\prod_{s\in\rho}
+       (z^{2a(s)+2}-w^{2l(s)})
+       (z^{2a(s)}-w^{2l(s)+2})}.
+\]
+For a series in \(T\), \([T^r]\) denotes its coefficient of
+\(T^r\). In the following formula, the plethystic logarithm has
+Adams operations
+\((z,w,T,p_n(X_i))\mapsto(z^a,w^a,T^a,p_{an}(X_i))\),
+\(a\ge1\), and the empty partition contributes one to \(\Omega\).
+For a tuple \(\boldsymbol\mu=(\mu_1,\ldots,\mu_k)\) of
+partitions of \(r>0\), set
+\[
+ \mathbb H_{\boldsymbol\mu}(z,w)
+ =(z^2-1)(1-w^2)
+  \left\langle [T^r]\Log\Omega(z,w;T),
+                         \prod_i h_{\mu_i}(X_i)\right\rangle.
+\]
+
+Let \(m_{i,j}\) be the flag quotient dimensions, so
+\(\sum_jm_{i,j}=r\). Mellit's final published formula
+\cite[Theorem 7.1 and Corollary 7.4]{Mellit} gives a universal
+polynomial for all these total counts, independent of the degree
+and the positions of the rational marks. In genus zero its
+symmetric-function coefficient can be written
+\[
+ A_{\mathbb X,\bb+d\delta}(q)
+     =\mathbb H_{\boldsymbol\mu}(\sqrt q,1),
+\]
+Each \(\mu_i\) is the partition obtained from the nonzero
+flag jumps. Symmetry in each alphabet identifies the coefficient
+of the original ordered monomial with the coefficient of its
+monomial symmetric function, or its Hall pairing with
+\(h_{\mu_i}\); no factorial from sorting is present. Zero jumps
+can be inserted or removed by repeating or deleting a subspace,
+so varying flag lengths are permitted. For each \(i\), form the star \(Q_{\boldsymbol\mu}\) with
+a leg of length \(\ell(\mu_i)-1\), where \(\ell\) counts the parts.
+Its vector \(\bb_{\boldsymbol\mu}\) has central coordinate \(r\)
+and leg coordinates \(r-\sum_{a\le j}\mu_{i,a}\).
+The HLRV quiver specialization
+\cite[Theorem 1.3.1, equivalently Theorem 3.2.7]{HLRV2}
+holds also for divisible dimension vectors and gives
+\[
+ A_{Q_{\boldsymbol\mu},\bb_{\boldsymbol\mu}}(t)
+      =\mathbb H_{\boldsymbol\mu}(0,\sqrt t).
+\]
+In genus zero the two hook kernels, their prefactor
+\((u-1)(1-v)\), and the Hall coefficient agree under
+\(u=z^2,v=w^2\). Thus \cite[Theorem 7.1]{Mellit} gives
+\(\mathbb H_{\boldsymbol\mu}(\sqrt u,\sqrt v)\in\kk[u,v]\).
+Both orders of substitution evaluate this polynomial at \((0,1)\).
+Consequently
+\begin{equation}\label{eq:wpl-constant}
+ A_{\mathbb X,\bb+d\delta}(0)
+      =A_{Q_{\boldsymbol\mu},\bb_{\boldsymbol\mu}}(1).
+\end{equation}
+
+To compare the flag orders, at a leg vertex \(j\), reflection replaces
+\(\beta_j\) by \(\beta_{j-1}+\beta_{j+1}-\beta_j\);
+this swaps the adjacent jumps \(m_j,m_{j+1}\).
+All resulting flag coordinates remain nonnegative. The
+zero-mode Weyl automorphisms described above preserve the full
+current root-space dimensions and the loop degree. Zero-dimensional terminal vertices may be removed: every word and
+relation in the positive presentation is root-homogeneous, and a
+component with zero multiplicity at a vertex uses none of its
+generators or relation contexts. Hence the
+sorted convention in \eqref{eq:wpl-constant} matches the
+original class.
+
+Combining \eqref{eq:wpl-constant}, Theorem~\ref{thm:main},
+and the positive-factor embedding gives the conjectured
+positive-rank constant-term identity
+\[
+ A_{\mathbb X,\alpha}(0)=\dim(\LL\mathfrak g)_\alpha.
+\]
+
+\subsection{Positivity, monicity, and expected degree}
+
+With no effective marks, Birkhoff--Grothendieck leaves only line
+bundles as positive-rank indecomposables. With one or two effective
+marks, the star is finite type \(A\); every positive root involving
+the center has central coordinate one. Crawley--Boevey's theorem
+again gives precisely one object in every positive-rank root class.
+The counting polynomials in these cases are \(1\) on the roots
+and \(0\) elsewhere, and the nonzero degree is zero. The corresponding
+finite-type real-root current multiplicities are one, and the other
+effective positive-rank components vanish; this also proves their
+constant-term assertion. Assume now that there are at least three effective marks, and fix
+a strict root vector \(\bb\) and a class \(\alpha=\bb+d\delta\).
+Write
+\[
+ D=1-\chi(\alpha,\alpha)
+   =1+\frac{(k-2)r^2-\sum_{i,j}m_{i,j}^2}{2}.
+\]
+For an integral star vector \(\gamma\), put \(\gamma_{i,0}=\gamma_*\)
+and \(\gamma_{i,p_i}=0\). Given nonzero complex numbers
+\(\xi_{i,j}\), \(1\le j\le p_i\), define
+\[
+ \xi^{[\gamma]}=
+ \prod_{i=1}^k\prod_{j=1}^{p_i}
+              \xi_{i,j}^{\gamma_{i,j-1}-\gamma_{i,j}}.
+\]
+Genericity below means that \(\xi^{[\gamma]}=1\) exactly for
+\(\gamma\in\ZZ\bb\), where \(\bb\) is the prescribed strict root.
+Let \(C_i\subset\operatorname{GL}_r(\CC)\)
+be the semisimple conjugacy class with eigenvalues \(\xi_{i,j}\)
+of multiplicities \(m_{i,j}>0\), omitting zero jumps. Define
+\[
+ M=\{(A_1,\ldots,A_k)\in\prod_i C_i:A_1\cdots A_k=1\}
+        /\!/\operatorname{PGL}_r(\CC).
+\]
+Here \(/\!/\) denotes the affine quotient, the spectrum of the
+invariant coordinate ring. To see irreducibility, suppose a tuple preserves a subspace of
+dimension \(0<r'<r\). Since each \(A_i\) is semisimple, let
+\(n_{i,j}\) be the multiplicity of \(\xi_{i,j}\) on that subspace.
+Set \(\gamma_*=r'\) and
+\(\gamma_{i,j}=r'-\sum_{a\le j}n_{i,a}\).
+The determinant of the restricted product gives
+\(\xi^{[\gamma]}=1\). Genericity forces \(\gamma\in\ZZ\bb\),
+whereas its central coordinate lies strictly between zero and \(r\),
+a contradiction. Thus all tuples are irreducible, and the affine
+quotient is their geometric orbit space.
+For a strict root type this variety is nonempty. Indeed,
+\cite[Lemma 8.2(ii) and Theorem 8.3]{CBPar} supplies multiplicative
+eigenvalues with \(\xi^{[\gamma]}=1\) exactly when
+\(\gamma\in\ZZ\bb\), and an irreducible representation of the
+prescribed strict root dimension. More precisely, its matrices
+satisfy \(A_1\cdots A_k=1\) and
+\[
+ \operatorname{rank}\prod_{a=1}^j(A_i-\xi_{i,a}1)=\beta_{i,j}
+       \qquad(1\le j\le p_i),
+\]
+where \(\beta_{i,p_i}=0\). This statement includes divisible
+\(\bb\). Distinct eigenvalues within each positive-jump flag
+follow from genericity. If \(\xi_{i,a}=\xi_{i,b}\) with \(a<b\),
+take \(\gamma_*=0\), put \(\gamma_{i,j}=-1\) for
+\(a\le j<b\), and put all other coordinates equal to zero.
+Then \(\xi^{[\gamma]}=\xi_{i,a}/\xi_{i,b}=1\), but this
+nonzero zero-central vector is not in \(\ZZ\bb\). Hence the prescribed conjugacy
+matrices have square-free annihilating polynomials, so are semisimple;
+the displayed ranks give multiplicities \(m_{i,j}\). The
+same nonemptiness input is used in \cite[proof of Theorem 5.1.1]{HLRV2}.
+
+The Mellit--HLRV character-variety genericity condition tests
+proper nonzero subranks \(0<r'<r\).
+The full-rank endpoint printed in \cite[Definition 7.11]{Mellit}
+would contradict that definition's determinant condition; the
+proper-subrank convention is explicit in its Corollary 7.9 and
+\cite[Definition 2.1.1]{HLRV1}.
+
+Mellit's final Theorem 7.12 gives
+\[
+ P(M,q)=q^D A_{\mathbb X,\alpha}(q^{-1}),
+\]
+where \(P(M,q)=\sum_\ell(-1)^\ell
+ \dim H^\ell(M,\CC)\,q^{\ell/2}\) is the ordinary signed
+Poincar\'e polynomial of the corresponding generic semisimple
+character variety. Generic conjugacy data of every multiplicity
+type exist in characteristic zero; see
+\cite[Lemma 2.1.2 and Theorem 2.1.5]{HLRV1}.
+The auxiliary character variety \(M\) is over \(\CC\). The
+universal counting polynomial applies over every finite field admitting
+the split marked configuration.
+Write \(b_\ell=\dim H^\ell(M,\CC)\). Coefficients of the
+half-integral powers \(q^{\ell/2}\), with \(\ell\) odd, are
+\(-b_\ell\) on the left and zero on the right. Thus \(b_\ell=0\)
+for odd \(\ell\). If \(A_{\mathbb X,\alpha}(q)=\sum_{j\ge0}a_jq^j\),
+comparison of integer powers gives
+\(a_j=b_{2(D-j)}\), with \(b_n=0\) for \(n<0\).
+Thus \(A_{\mathbb X,\alpha}\in\NN[q]\).
+
+When nonempty, \(M\) is connected by
+\cite[Theorem 1.1.1]{HLRV2}, so its constant ordinary Betti number
+is one. The left side has no negative powers; hence
+\(\deg A_{\mathbb X,\alpha}\le D\). Its constant coefficient
+is \(b_0=1\), so the coefficient of \(q^D\) in
+\(A_{\mathbb X,\alpha}\) is one. The degree is therefore exactly
+\(D\), and the polynomial is monic. A nonroot has zero counts over all finite
+extensions by Crawley--Boevey's theorem.
+
+
+\subsection{Torsion classes and the zero class}
+
+Every coherent sheaf splits into its torsion and vector-bundle
+parts, so an indecomposable is of one of these two types.
+In an exceptional tube the non-\(\delta\) real-root class has one
+indecomposable. More explicitly, for a positive interval root
+\(\gamma\) on an \(A_{p_i-1}\) leg, these effective real
+torsion roots are
+\[
+ \gamma+d\delta\quad(d\ge0),\qquad
+ -\gamma+d\delta\quad(d\ge1).
+\]
+They arise from the uniserial cyclic interval of simple composition
+factors, according to whether it avoids or contains the exceptional
+simple of class \(\delta-\sum_j\alpha_{i,j}\). Each has counting
+polynomial \(1\) and real root multiplicity one. At an ordinary
+rational point there is one
+uniserial indecomposable of each positive length. An exceptional
+point of weight \(p_i\) contributes \(p_i\) uniserial objects in
+class \(m\delta\), \(m\ge1\). Nonrational closed points split after
+algebraic closure and do not contribute to the absolute count.
+It follows that
+\[
+ A_{\mathbb X,m\delta}(q)
+   =q+1+\sum_i(p_i-1)\qquad(m\ge1).
+\]
+Its constant term is the number of vertices of the star, equal
+to the nonzero pure-mode Cartan dimension in the original
+triangular presentation. All other nonzero effective rank-zero
+classes have zero indecomposable count and zero root space. The
+zero object is excluded from the nonzero positive-root statement.
+
+\subsection{Maximal parameter families}
+
+Use the precise definition in Crawley--Boevey
+\cite[discussion preceding Lemma 12]{CB}. For a finite-type
+parameter variety with change-of-basis group \(G\), let \(I_\ell\)
+be the geometrically indecomposable locus of orbit dimension \(\ell\).
+Set
+\[
+ n(\alpha)=\max_\ell(\dim I_\ell-\ell),\qquad
+ t(\alpha)=\sum_\ell
+ \#\{\text{components of }I_\ell\text{ of dimension }n(\alpha)+\ell\}.
+\]
+Fix a positive-rank root class \(\alpha\), with underlying rank
+\(r\), degree \(d\), and \(D=1-\chi(\alpha,\alpha)\).
+We prove \(n(\alpha)=D\) and \(t(\alpha)=1\). Crawley--Boevey's width bound \cite[Lemma 1]{CB}, together
+with fixed \(r,d\), bounds every summand degree in the
+Birkhoff--Grothendieck splitting of an indecomposable parabolic bundle.
+Choose one integer \(m\) such that every such \(E(m)\) has
+nonnegative summand degrees. Put \(a=d+mr\) and \(b=a+r\).
+The evaluation resolution is
+\[
+ 0\longrightarrow\mathcal O(-1)^a
+   \xrightarrow{\,uA_0+vA_1\,}\mathcal O^b
+   \longrightarrow E(m)\longrightarrow0,
+ \qquad A_0,A_1:K^a\longrightarrow K^b.
+\]
+For a summand \(\mathcal O(n)\), \(n\ge0\), its evaluation
+kernel is \(\mathcal O(-1)^n\); direct sums give the displayed
+resolution. Equivalently, the kernel is a bundle of degree \(-a\)
+with no zeroth or first cohomology, so every summand is
+\(\mathcal O(-1)\).
+
+Require \(uA_0+vA_1\) to have rank \(a\) at every geometric
+point \([u:v]\). This is an open condition: its failure is the
+projection of the closed rank-drop locus in \(\mathbb P^1\)
+times the matrix space, and that projection is proper. Write
+\(\lambda_i=[u_i:v_i]\). Choose surjections
+\(q_i:K^b\longrightarrow K^r\) satisfying
+\[
+ q_i(u_iA_0+v_iA_1)=0.
+\]
+Their kernels are exactly the images of the fiber maps, by dimension.
+Thus they identify the fibers of \(E(m)\) with \(K^r\).
+Add injective chains
+\[
+ K^{\beta_{i,p_i-1}}\longrightarrow\cdots\longrightarrow
+ K^{\beta_{i,1}}\longrightarrow K^r
+\]
+to represent the flags. A scalar trivialization of the twist at a mark
+does not change a flag. The equations and rank conditions define a
+finite-type locally closed matrix scheme, with group
+\[
+ G=\operatorname{GL}_a\times\operatorname{GL}_b\times
+       \prod_i\left(\operatorname{GL}_r\times
+                  \prod_{j=1}^{p_i-1}\operatorname{GL}_{\beta_{i,j}}\right)
+\]
+acting by changes of bases; \(\operatorname{GL}_0\) is trivial.
+
+The resolution gives \(H^0(E(m))=K^b\). An endomorphism of the
+bundle lifts uniquely to this space and then to its evaluation kernel.
+Conversely, matrices \(U\in\operatorname{End}(K^a)\) and
+\(V\in\operatorname{End}(K^b)\) satisfying
+\(VA_0=A_0U\) and \(VA_1=A_1U\) induce a bundle endomorphism. The maps \(q_i\) determine its fiber matrices,
+and the injective chains determine its restrictions to the flags.
+It follows that the matrix endomorphism algebra is exactly the
+flag-preserving endomorphism algebra. In particular, orbits are
+isomorphism classes and stabilizers are their automorphism groups.
+Every indecomposable of the prescribed class occurs, by the choice of
+\(m\). This also gives a parameter-space construction for the
+orbit-dimension definition above; compare \cite[before Lemma 12]{CB}.
+
+Put \(g=\dim G\). For an absolutely
+indecomposable object \(\mathcal E\) over \(\mathbb F_Q\), its endomorphism algebra is local. Its residue division algebra is a
+finite extension of \(\mathbb F_Q\). If its degree were greater than one, tensoring with
+the algebraic closure makes its semisimple quotient a product of
+more than one copy of that closure; lifting the resulting idempotents
+would decompose the object. Absolute indecomposability therefore
+forces the residue field to be \(\mathbb F_Q\).
+If \(e=\dim\operatorname{End}(\mathcal E)\), then
+\[
+ |\operatorname{Aut}(\mathcal E)(\mathbb F_Q)|=(Q-1)Q^{e-1},
+ \qquad \ell=g-e.
+\]
+The radical has dimension \(e-1\). An element is a unit exactly
+when its residue scalar is nonzero, giving the displayed number of
+units. The stabilizer is the open unit scheme in the endomorphism
+vector space, hence is smooth of dimension \(e\). Every rational bundle has rational bases in the evaluation resolution,
+its marked fibers, and its flag subspaces. Any rational isomorphism
+lifts to changes of those bases. Thus rational change-of-basis orbits
+are precisely rational isomorphism classes. Finite-group
+orbit--stabilizer gives the exact identity
+\begin{equation}\label{eq:orbit-count}
+ A_{\mathbb X,\alpha}(Q)=
+ \sum_\ell\frac{(Q-1)Q^{g-\ell-1}}{|G(\mathbb F_Q)|}
+                  |I_\ell(\mathbb F_Q)|.
+\end{equation}
+
+Pass to a finite extension defining the finitely many geometric
+components of the strata. Along its finite extensions, the Lang--Weil estimate \cite{LW},
+together with \(|G(\mathbb F_Q)|=Q^g(1+O(Q^{-1}))\), gives
+\[
+ A_{\mathbb X,\alpha}(Q)
+   =t(\alpha)Q^{n(\alpha)}
+        +O(Q^{n(\alpha)-1/2}).
+\]
+All leading contributions are positive. Comparing with the monic
+polynomial of degree \(D\) proves \(n(\alpha)=D\) and
+\(t(\alpha)=1\).
+
+For an arbitrary algebraically closed field and marked configuration,
+use the spreading argument in \cite[proof of Lemma 12]{CB}.
+Move the marks into an affine chart and work over
+\[
+ T=\ZZ[x_1,\ldots,x_k,
+          (\prod_{i<j}(x_i-x_j))^{-1}].
+\]
+Endomorphism-dimension strata are matrix-rank strata. Geometric
+decomposability is the image of the finite-type incidence space
+of nontrivial endomorphism idempotents, so the relevant loci are
+constructible and commute with extension of algebraically closed
+fields. For the given configuration take the corresponding integral
+quotient of \(T\), then a finite extension of its fraction field
+if needed to define the geometric components. After shrinking the
+base, preserve their dimensions, geometric irreducibility, coverage,
+and intersection dimensions. Thus all the integers entering
+\(n(\alpha)\) and \(t(\alpha)\) persist at a closed point with
+finite residue field. Uniform boundedness ensures that no
+indecomposable has been lost at this specialization. The universal
+Mellit count and \eqref{eq:orbit-count} at that point establish the
+same assertion for the original configuration, including
+characteristic zero and transcendental parameters.
+
+For \(m\delta\), the ordinary-point family on
+\(\mathbb P^1\) minus the marks is the unique one-dimensional
+family; the exceptional objects contribute only finitely many
+points. This remains true geometrically when a small finite field
+has no unmarked rational point. Real torsion classes have a single
+object. These observations also verify their parameter-family
+clauses directly.
+
+\begin{theorem}\label{cor:wpl}
+For every nonzero effective
+class \(\alpha\) of a standard split GL weighted projective line
+there is a universal polynomial
+\(A_{\mathbb X,\alpha}(q)\in\NN[q]\) counting its absolutely
+indecomposable sheaves over every finite field admitting the given
+split configuration. It depends on the weights and the class,
+not on the marked positions. It is nonzero exactly on positive
+roots. For every nonzero effective class,
+\[
+ A_{\mathbb X,\alpha}(0)
+       =\dim(\LL\mathfrak g)_\alpha.
+\]
+On positive roots it is monic of degree
+\(D=1-\chi(\alpha,\alpha)\), the number of parameters is \(D\),
+and there is exactly one maximal family in the above sense.
+Real-root classes have one indecomposable.
+\end{theorem}
+\begin{proof}
+The positive-rank constant term follows from \eqref{eq:wpl-constant},
+Theorem~\ref{thm:main}, and Proposition~\ref{prop:full-embedding}.
+The counting, positivity, leading-term, and family statements were
+proved above from the indicated Mellit, HLRV, and Crawley--Boevey
+results. The direct tube calculations give every rank-zero case.
+\end{proof}
+
+
+\subsection{A rank-two wild example}\label{subsec:wild-example}
+
+\begin{proposition}\label{prop:wild-example}
+Give five distinct rational points weights \((2,2,2,2,2)\), and let
+\(\alpha\) be the class of a rank-two bundle of underlying degree zero
+with one-dimensional flag at every mark. Then
+\[
+ A_{\mathbb X,\alpha}(q)=q^2+6q+17.
+\]
+For the five-legged star and \(\bb=(2,1,1,1,1,1)\),
+\[
+ A_{Q,\bb}(q)=q^2+5q+11,\qquad
+ \dim(\LL\mathfrak g)_\alpha=17.
+\]
+\end{proposition}
+\begin{proof}
+By Birkhoff--Grothendieck the underlying bundle is
+\(\mathcal O(a)\oplus\mathcal O(-a)\), \(a\ge0\).
+First let \(a=0\). The five flags are five labelled lines in a common
+two-dimensional space. The parabolic bundle is indecomposable exactly
+when at least three distinct lines occur. For three or more distinct
+lines every preserving endomorphism is scalar, so indecomposability
+is absolute. Partition the five labels according to their equal lines.
+There are 25 partitions into three blocks, 10 into four blocks, and
+one into five blocks: the three-block sizes are \((3,1,1)\) and
+\((2,2,1)\), contributing 10 and 15. The group
+\(\operatorname{PGL}_2(\mathbb F_q)\) acts simply transitively on
+ordered triples of distinct rational lines. After fixing three lines,
+there are \(q-2\) choices for a fourth and \(q-3\) for a fifth.
+The number of isomorphism classes with \(a=0\) is therefore
+\[
+ 25+10(q-2)+(q-2)(q-3)=q^2+5q+11.
+\]
+
+For \(a>0\), the summand \(\mathcal O(a)\) is the unique maximal
+degree line subbundle. Choose the subset \(J\) of marks whose flags
+are different from its fibers. At these marks a flag is the graph
+of a fiber map from \(\mathcal O(-a)\) to \(\mathcal O(a)\).
+After choosing fiber bases its values form a vector in
+\(\mathbb F_q^{J}\). The automorphism group acts on these values by
+\[
+ (x_i)_{i\in J}\longmapsto(c x_i+f(\lambda_i))_{i\in J},
+ \qquad c\in\mathbb F_q^\times,\quad
+ f\in H^0(\mathbb P^1,\mathcal O(2a)).
+\]
+A complement to the maximal line subbundle is the graph of just such
+a section \(f\). Thus the parabolic bundle decomposes exactly when
+the value vector lies in the image of the evaluation map of these
+sections. This criterion is unchanged after field extension because
+it is a linear system over the base field. The indecomposable orbits
+for this fixed \(J\) are consequently the nonzero vectors in the
+evaluation cokernel modulo scalar multiplication.
+
+At \(|J|\) distinct points the evaluation map for
+\(\mathcal O(2a)\) has rank \(\min(|J|,2a+1)\). Its kernel is
+\(H^0(\mathcal O(2a)(-\sum_{i\in J}\lambda_i))\), isomorphic to
+\(H^0(\mathcal O(2a-|J|))\), which has dimension
+\(\max(0,2a-|J|+1)\), proving the rank formula. For \(a\ge2\)
+it is surjective at every subset of the five marks, so every object
+decomposes. For \(a=1\), only subsets with four or five marks contribute.
+The five four-mark subsets each have a one-dimensional cokernel and
+give one orbit. The five-mark subset has a two-dimensional cokernel
+and gives \((q^2-1)/(q-1)=q+1\) orbits. These splitting types
+therefore contribute \(q+6\). Adding the \(a=0\) contribution proves
+the weighted-projective-line polynomial.
+
+Orient the star arrows toward the center. An indecomposable quiver
+representation of vector \(\bb\) has all five leaf maps nonzero,
+since a zero map splits off its leaf simple. Modding out by the leaf
+scalars identifies the representation with five labelled central lines.
+It decomposes exactly when these lie in at most two distinct lines.
+The preceding \(a=0\) calculation therefore also proves the ordinary
+quiver polynomial. The current-character theorem and the positive
+embedding give its value at one, namely 17, for the enlarged current
+root space. In contrast, the ordinary Kac--Moody multiplicity is 11
+by \cite{Hausel}.\qedhere
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Sch}
+O. Schiffmann, \emph{Noncommutative projective curves and quantum
+loop algebras}, Duke Math. J. \textbf{121} (2004), 113--168.
+Preprint: \href{https://arxiv.org/abs/math/0205267v3}
+{arXiv:math/0205267v3}, Sections 1.3 and 9.2.
+
+\bibitem{CB}
+W. Crawley--Boevey, \emph{Kac's theorem for weighted projective
+lines}, J. Eur. Math. Soc. \textbf{12} (2010), 1331--1345.
+\href{https://doi.org/10.4171/JEMS/232}{doi:10.4171/JEMS/232}.
+Preprint: \href{https://arxiv.org/abs/math/0512078v2}
+{arXiv:math/0512078v2}.
+
+\bibitem{Enr}
+B. Enriquez, \emph{PBW and duality theorems for quantum groups and
+quantum current algebras}, J. Lie Theory \textbf{13} (2003), 21--64.
+\href{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/JLT/vol.13_no.1/enrila.pdf}
+{journal PDF}; preprint:
+\href{https://arxiv.org/abs/math/9904113v3}{arXiv:math/9904113v3}.
+
+\bibitem{CBPar}
+W. Crawley--Boevey, \emph{Indecomposable parabolic bundles and
+the existence of matrices in prescribed conjugacy class closures
+with product equal to the identity}, Publ. Math. Inst. Hautes
+\'Etudes Sci. \textbf{100} (2004), 171--207.
+Preprint: \href{https://arxiv.org/abs/math/0307246v2}
+{arXiv:math/0307246v2}, Lemma 8.2 and Theorem 8.3.
+
+\bibitem{Mellit}
+A. Mellit, \emph{Poincare polynomials of character varieties,
+Macdonald polynomials and affine Springer fibers},
+Ann. of Math. \textbf{192} (2020), 165--228.
+\href{https://doi.org/10.4007/annals.2020.192.1.3}
+{doi:10.4007/annals.2020.192.1.3}.
+
+\bibitem{HLRV1}
+T. Hausel, E. Letellier, F. Rodriguez-Villegas,
+\emph{Arithmetic harmonic analysis on character and quiver
+varieties}, Duke Math. J. \textbf{160} (2011), 323--400.
+\href{https://arxiv.org/abs/0810.2076v3}{arXiv:0810.2076v3}.
+
+\bibitem{HLRV2}
+T. Hausel, E. Letellier, F. Rodriguez-Villegas,
+\emph{Arithmetic harmonic analysis on character and quiver
+varieties II}, Adv. Math. \textbf{234} (2013), 85--128.
+\href{https://arxiv.org/abs/1109.5202}{arXiv:1109.5202}.
+Author version dated 20 November 2012:
+\href{https://www.renyi.hu/~gharcos/aha2.pdf}{author PDF}.
+
+\bibitem{DM}
+V. Dotsenko, S. Mozgovoy, \emph{DT invariants from vertex
+algebras}, J. Inst. Math. Jussieu \textbf{24} (2025), 291--339.
+Preprint:
+\href{https://arxiv.org/abs/2108.10338v2}{arXiv:2108.10338v2},
+30 November 2021.
+
+\bibitem{R98}
+M. Roitman, \emph{On free conformal and vertex algebras},
+J. Algebra \textbf{217} (1999), 496--527.
+Preprint: \href{https://arxiv.org/abs/math/9809050v1}
+{arXiv:math/9809050v1}.
+
+\bibitem{R01}
+M. Roitman, \emph{Combinatorics of free vertex algebras},
+J. Algebra \textbf{255} (2002), 297--323.
+Preprint: \href{https://arxiv.org/abs/math/0103173v2}
+{arXiv:math/0103173v2}.
+
+\bibitem{Moz}
+S. Mozgovoy, \emph{A computational criterion for the Kac
+conjecture}, J. Algebra \textbf{318} (2007), 669--679.
+\href{https://doi.org/10.1016/j.jalgebra.2007.02.018}
+{doi:10.1016/j.jalgebra.2007.02.018}.
+Preprint:
+\href{https://arxiv.org/abs/math/0608321v2}
+{arXiv:math/0608321v2}, Theorem 6 and Appendix A.
+
+
+\bibitem{JNLoop}
+S. Jindal and A. Negu\c t, \emph{The loop-nilpotent cohomological
+Hall algebra}.
+Preprint: \href{https://arxiv.org/abs/2607.23544v1}
+{arXiv:2607.23544v1}, 26 July 2026.
+
+
+\bibitem{Hausel}
+T. Hausel, \emph{Kac's conjecture from Nakajima quiver varieties},
+Invent. Math. \textbf{181} (2010), 21--37.
+Preprint: \href{https://arxiv.org/abs/0811.1569v2}
+{arXiv:0811.1569v2}.
+
+\bibitem{HLRVPos}
+T. Hausel, E. Letellier, F. Rodriguez-Villegas,
+\emph{Positivity for Kac polynomials and DT-invariants of quivers},
+Ann. of Math. \textbf{177} (2013), 1147--1168.
+\href{https://doi.org/10.4007/annals.2013.177.3.8}
+{doi:10.4007/annals.2013.177.3.8}.
+
+\bibitem{DHSM}
+B. Davison, L. Hennecart, S. Schlegel Mejia,
+\emph{BPS algebras and generalised Kac--Moody algebras from
+2-Calabi--Yau categories}.
+Preprint: \href{https://arxiv.org/abs/2303.12592v5}
+{arXiv:2303.12592v5}, 21 November 2025.
+
+\bibitem{BD}
+T. M. Botta and B. Davison,
+\emph{Okounkov's conjecture via BPS Lie algebras}.
+Preprint: \href{https://arxiv.org/abs/2312.14008v4}
+{arXiv:2312.14008v4}, 11 November 2025.
+
+\bibitem{MW}
+D. Muthiah and A. Weekes,
+\emph{Coulomb branches, quantized zastavas, Kac polynomials,
+and shuffle algebras}.
+Preprint: \href{https://arxiv.org/abs/2607.24711v1}
+{arXiv:2607.24711v1}, 27 July 2026.
+
+
+
+\bibitem{Kac80}
+V. G. Kac, \emph{Infinite root systems, representations of graphs and
+invariant theory}, Invent. Math. \textbf{56} (1980), 57--92.
+
+\bibitem{Kac82}
+V. G. Kac, \emph{Infinite root systems, representations of graphs and
+invariant theory. II}, J. Algebra \textbf{78} (1982), 141--162.
+
+\bibitem{Kac83}
+V. G. Kac, \emph{Root systems, representations of quivers and invariant
+theory}, in \emph{Invariant Theory}, Lecture Notes in Math.
+\textbf{996}, Springer, 1983, 74--108.
+
+\bibitem{CBVdB}
+W. Crawley--Boevey and M. Van den Bergh,
+\emph{Absolutely indecomposable representations and Kac--Moody Lie
+algebras}, Invent. Math. \textbf{155} (2004), 537--559.
+\href{https://doi.org/10.1007/s00222-003-0329-0}{doi:10.1007/s00222-003-0329-0}.
+
+\bibitem{GL}
+W. Geigle and H. Lenzing,
+\emph{A class of weighted projective curves arising in representation
+theory of finite dimensional algebras}, in \emph{Singularities,
+Representation of Algebras, and Vector Bundles}, Lecture Notes in Math.
+\textbf{1273}, Springer, 1987, 265--297.
+
+\bibitem{PS}
+P.-G. Plamondon and O. Schiffmann, \emph{Kac polynomials for canonical
+algebras}, Int. Math. Res. Not. IMRN \textbf{2019} (2019), 3981--4003.
+\href{https://doi.org/10.1093/imrn/rnx244}{doi:10.1093/imrn/rnx244}.
+Preprint: \href{https://arxiv.org/abs/1602.01207v1}{arXiv:1602.01207v1}.
+
+\bibitem{DGT}
+G. Dobrovolska, V. Ginzburg, and R. Travkin,
+\emph{Moduli spaces, indecomposable objects and potentials over a finite
+field}, \href{https://arxiv.org/abs/1612.01733v1}{arXiv:1612.01733v1}, 2016.
+
+\bibitem{LW}
+S. Lang and A. Weil, \emph{Number of points of varieties in finite
+fields}, Amer. J. Math. \textbf{76} (1954), 819--827.
+\href{https://doi.org/10.2307/2372655}{doi:10.2307/2372655}.
+
+\bibitem{RethlasOSV}
+OSVerify contributors, \emph{Rethlas-OSV}, software, 2026.
+\href{https://github.com/OSVerify/Rethlas-OSV}{Project repository}.
+
+\bibitem{OSV}
+F. Nie, H. Ye, S. Liu, Z. Wang, S. Ermon, and J. Zou,
+\emph{One-Sided Verification Under Limited Expert Review},
+\href{https://arxiv.org/abs/2610.18089v2}{arXiv:2610.18089v2}, 2026.
+\end{thebibliography}
+
+\bigskip
+\begingroup\small
+\noindent\textsc{Zhili College, Tsinghua University, Beijing 100084, China}\par
+\noindent\textit{Email address:}\enspace
+\mbox{\href{mailto:tangqy24@mails.tsinghua.edu.cn}{\texttt{tangqy24@mails.tsinghua.edu.cn}}}\par
+\endgroup
+\end{document}

@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/tqyqiqi1509/wpl-kac-private-20261104",
+  "full_name": "tqyqiqi1509/wpl-kac-private-20261104",
+  "private": true,
+  "manuscript_commit": "889210918d739e3f0f987bc9a5f575e18a71c139",
+  "files": {
+    "WPL_Kac.tex": {
+      "sha256": "a9d5a7d0b680a6a858c1fc4ce05c6dacca982ba87fe357ec4d25d0bb184b70d1",
+      "bytes": 98958
+    },
+    "WPL_Kac.pdf": {
+      "sha256": "77c106e8ccbf2c1b969762c6181b71d22aec53ce5728716bf741c002531a148c",
+      "bytes": 634408
+    }
+  },
+  "uploaded_at_utc": "2026-11-04T04:25:14.968200+00:00",
+  "remote_file_bytes_verified": true
+}

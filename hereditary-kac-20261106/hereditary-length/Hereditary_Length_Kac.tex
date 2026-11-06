@@ -1,0 +1,424 @@
+\input{common.tex}
+\title{Nilpotent Kac polynomials for hereditary length categories}
+\author{Qiyue Tang}
+\date{November 6, 2026}
+\begin{document}\maketitle
+\firstnote{\textit{2020 Mathematics Subject Classification.} Primary 16G20; Secondary 17B67.\quad\textit{Keywords.} Hereditary length category, nilpotent representation, generalized Kac--Moody algebra, Frobenius trace.}
+\begin{abstract}
+For Hom- and Ext-finite hereditary length categories over finite fields, we construct Borcherds root spaces and graded BPS coefficient spaces. In each fixed Grothendieck class, the absolute indecomposable counts over finite extensions are traces of powers of a single Frobenius operator. In the split case these counts are given by a polynomial with nonnegative integer coefficients, whose constant term is the Borcherds root multiplicity.
+\end{abstract}
+
+\section{Introduction}
+Gabriel's classification of quivers of finite representation type identifies the connected graphs of finite type with the simply laced Dynkin diagrams. For these quivers the dimension vector gives a bijection from indecomposable representations to positive roots \cite{Gabriel}. Kac extended the root criterion to quivers of infinite representation type \cite{Kac80,Kac83}. Real roots still give a unique indecomposable, whereas imaginary roots lead to families. Over a finite field, counting the representations that remain indecomposable over an algebraic closure gives a polynomial for each dimension vector. Kac conjectured that its coefficients are nonnegative and that, for loopless quivers, its constant term is the multiplicity in the corresponding Kac--Moody Lie algebra. Crawley-Boevey and Van den Bergh proved the two assertions for indivisible dimension vectors using quiver varieties \cite{CBVdB}. Hausel proved the loopless constant-term assertion through a generating function for the Betti numbers of Nakajima quiver varieties \cite{Hausel}. Hausel, Letellier and Rodriguez-Villegas proved positivity for ordinary Kac polynomials in arbitrary dimension \cite{HLRV}.
+
+For a hereditary length category the appropriate objects are nilpotent representations of a species. A species has a division algebra at each simple object and a bimodule of arrows for each ordered pair. A composition series forces sufficiently long products of arrows to vanish. This changes the counting problem as soon as the Ext-quiver has oriented cycles. For instance, a single loop gives one nilpotent Jordan block in each positive dimension over any finite field. An arbitrary absolutely indecomposable representation of that loop also has a choice of eigenvalue. The two counts are consequently \(1\) and the field cardinality, respectively. The quiver description of split hereditary length categories is treated in Elagin's Theorem~4.16 \cite{Elagin}, and the finite-field Frobenius description of modules for finite-dimensional hereditary algebras is developed by Deng and Du \cite{DengDu}. Here one needs finite support in the Grothendieck group and a tensor species that allows oriented cycles.
+
+Bozec, Schiffmann and Vasserot introduced the nilpotent counting polynomials for general quivers, with the condition that the whole arrow ideal act nilpotently \cite{BSV}. They also studied the condition that the loops jointly lower a common graded flag, with no lowering condition on the remaining arrows. Davison's cohomological construction proves positivity in the nilpotent setting \cite{DavInt}. The generalized Kac--Moody presentation of Davison, Hennecart and Schlegel Mejia provides geometric generators on the moduli spaces of preprojective representations \cite{DHSM}. G\"osmann identifies a candidate root presentation for full nilpotence and formulates its constant-term identity as Conjecture~3.3 \cite{Gos}. That work proves cases including quivers with no oriented cycles other than loops and announces a joint proof with Hennecart. The generator calculation below uses the simple-representation strata and the weights of the boundary intersection cohomology.
+
+Over a nonsplit finite field, one simple object can split into several geometric simples permuted by Frobenius. A dimension vector over the original field therefore gives a Frobenius-invariant geometric dimension vector. The finite permutation can act nontrivially on its root space. Theorem~\ref{thm:main} identifies each coefficient with a trace on a specified BPS cohomology group. Its degree-zero identification gives the Borcherds root multiplicity in the split case. The counting is for a fixed class in the full Grothendieck group. The moduli description uses the formal completion along the nilpotent locus to retain families over nonreduced rings.
+
+Throughout, \(\N=\{0,1,2,\ldots\}\), and \(k=\F_q\) is a finite field. The category \(\A\) is essentially small, abelian, \(k\)-linear, hereditary, and of finite length. Both \(\Hom_\A(X,Y)\) and \(\Ext^1_\A(X,Y)\) are finite-dimensional over \(k\), for all objects \(X,Y\). Hereditary means that Yoneda \(\Ext^2\) vanishes. Finite length means that each object has a finite composition series; the set of simple isomorphism classes may be infinite.
+
+\section{Scalar extension and finite support}
+For a finite extension \(K/k\), let \(\A_K\) be the category of pairs \((X,\rho)\), where \(X\in\A\) and \(\rho:K\to\End_\A(X)\) is a unital \(k\)-algebra map. Morphisms commute with these actions. The extension functor sends \(X\) to \(K\otimes_k X\), a finite direct sum supplied with its natural \(K\)-action. Write \(b_K\) for its map on Grothendieck groups. An object over \(K\) is absolutely indecomposable if it is nonzero and remains indecomposable after every finite extension of \(K\).
+
+\begin{lemma}
+Scalar extension preserves the stated finiteness and hereditary conditions, is compatible with towers, and satisfies
+\[
+ \A_K\simeq\operatorname{Kar}(\A\otimes_k K).
+\]
+Here \(\A\otimes_k K\) extends the morphism spaces by tensoring with \(K\), and \(\operatorname{Kar}\) adjoins images of idempotents. For a nonzero object \(X\) over a finite field \(K\), absolute indecomposability is equivalent to
+\[
+ \End(X)/\rad\End(X)=K.
+\]
+\end{lemma}
+\begin{proof}
+Kernels and cokernels inherit the field action. Extension and restriction of scalars are exact. If \(u_j,v_j\) are trace-dual \(k\)-bases of \(K\), the multiplication map \(K\otimes_k X\to X\) for a \(K\)-object has the \(K\)-linear section \(x\mapsto\sum_j u_j\otimes v_jx\). Indeed the separability element \(\sum_j u_j\otimes v_j\) commutes with the two \(K\)-actions and has product \(1\). Every object is therefore a summand of an extended object. Exact adjunction gives
+\[
+ \Ext^i_{\A_K}(K\otimes_k X,K\otimes_k Y)
+ \simeq K\otimes_k\Ext^i_\A(X,Y).
+\]
+For Yoneda extensions this follows from the derived adjunction of the two exact functors, whose unit and counit extend to complexes. For \(i=0\) this identifies the morphism spaces and proves the asserted equivalence after adjoining summands. For \(i=1,2\) it gives finiteness and heredity on all summands. A chain of subobjects is a chain in the underlying length category. Scalar actions along a tower are compatible by associativity of tensor products.
+
+The endomorphism algebra of an indecomposable object is finite-dimensional and local. Its residue division algebra is a finite field. After extension the radical tensors to a nilpotent ideal with semisimple quotient, because finite fields are perfect. It is therefore the full radical. A residue field of degree greater than one splits over a finite extension, and the nontrivial idempotents of the quotient lift across the nilpotent radical. If the residue algebra is \(K\), every scalar extension remains local. Idempotent completeness of an abelian category turns these statements into the asserted criterion. A decomposable object already has a nontrivial idempotent and cannot satisfy the criterion.
+\end{proof}
+
+Choose simple representatives \(S_i\), indexed by a set \(I\). Then
+\[
+ K_0(\A)=\bigoplus_{i\in I}\Z[S_i],\qquad
+ K_0(\A)^+=\bigoplus_{i\in I}\N[S_i].
+\]
+For a fixed nonzero positive class \(\alpha\), let \(J\subset I\) be its finite support and let \(\A_J\) consist of objects whose composition factors belong to \(J\). Put \(D_i=\End(S_i)\) and \(R=\prod_{i\in J}D_i\). Each \(D_i\) is a finite extension of \(k\).
+
+\begin{proposition}\label{prop:species}
+There is a finite-dimensional \(R\)-bimodule \(M=\bigoplus_{i,j\in J}M_{ij}\), where
+\[
+ M_{ij}=\Hom_{D_j\text{-}}\bigl(\Ext^1(S_i,S_j),D_j\bigr),
+\]
+the left-\(D_j\)-linear dual, with its induced \((D_i,D_j)\)-bimodule structure, and an exact equivalence
+\[
+ \A_J\simeq\operatorname{nilmod}_{\rm fd}T_R(M).
+\]
+Here \(T_R(M)=\bigoplus_{n\geq0}M^{\otimes_R n}\), and nilpotent means annihilated by some power of its positive tensor-degree ideal. One equivalence induces compatible equivalences after all finite extensions.
+\end{proposition}
+\begin{proof}
+To see heredity, write a two-extension in \(\A_J\) as a product of \(0\to Y\to B\to L\to0\) and \(0\to L\to C\to X\to0\). Since \(\Ext_\A^2(X,Y)=0\), the class in \(\Ext_\A^1(L,Y)\) lifts to \(\Ext_\A^1(C,Y)\). The middle object of the lifted extension has factors in \(J\). The same connecting map in \(\A_J\) therefore kills the product. Set \(S=\bigoplus_{i\in J}S_i\). In the standard differential graded enhancement of the bounded derived category, retain the strict algebra \(R=\End(S)\). Since \(R\) is separable, \(R\otimes_kR^{\rm op}\) is semisimple. A contraction to cohomology can therefore be chosen \(R\)-bilinear and equal to the identity on \(R\).
+
+The transferred minimal algebra is strictly unital relative to \(R\). The contraction is obtained by splitting cycles and boundaries as \(R\)-bimodules and taking the inverse of the differential on a complement to its kernel. The homotopy vanishes on the strict copy of \(R\). Transfer in \(R\)-bimodules gives operations on tensor powers over \(R\) of \(\Ext^1(S,S)\), with the binary \(R\)-actions supplied by the original algebra. Its underlying graded bimodule is \(R\oplus\Ext^1(S,S)\). An operation of arity at least three vanishes if an input belongs to \(R\). If all inputs have degree one, its output has degree two, which is zero. The product of two degree-one inputs also vanishes. The extension closure of the unshifted simples is consequently described by finite upper triangular twisted objects with no relations beyond intertwining. Dualizing the degree-one bimodule identifies these with modules over the tensor algebra whose positive-degree ideal acts jointly nilpotently. This is the twisted-object reconstruction for an algebraic triangulated category \cite[Section 7]{Keller}, applied to the extension closure of the given heart.
+
+More explicitly, an iterated extension supplies a finite filtration; arrow maps strictly lower it. Conversely a nilpotent tensor module has the filtration by powers of the positive-degree ideal, and successive quotients are semisimple \(R\)-modules. Twisted morphisms in degree zero are precisely module intertwiners, and there are no negative-degree boundaries between these unshifted objects. These two constructions give the claimed equivalence. Extending that fixed equivalence to objects with a \(K\)-action gives its compatible extension along every finite tower.
+\end{proof}
+
+After extending to an algebraic closure \(\bar k\), the semisimple algebra \(R\) splits. The resulting finite quiver \(Q\) has vertices
+\[
+ Q_0=\coprod_{i\in J}\Hom_{k\text{-alg}}(D_i,\bar k).
+\]
+Arrow multiplicities come from the split tensor bimodule. Our species convention uses right \(D_i\)-spaces \(V_i\) and arrow maps \(V_i\otimes_{D_i}M_{ij}\to V_j\). After splitting, an arrow \(i\to j\) therefore acts from the vector space at \(i\) to that at \(j\). If \(\alpha=\sum_i m_i[S_i]\), its geometric dimension vector is \(d_{(i,\tau)}=m_i\). No factor \([D_i:k]\) is inserted into these individual coordinates.
+
+The semilinear Frobenius permutes the geometric vertices. On an orbit of ordered endpoint pairs of length \(b\), apply Lang's theorem for a general linear group to the \(q^b\)-semilinear return map on one arrow space. A basis fixed by this return map, transported successively around the orbit, gives the form \(\sigma\operatorname{Fr}_q\), with \(\sigma\) a finite quiver permutation preserving original arrows. Here \(\operatorname{Fr}_q\) raises coordinates to their \(q\)-th powers and \(\sigma\) permutes the chosen vertices and arrows. Over \(\C\) we use the quiver with these same vertices and arrows.
+
+\section{The Borcherds presentation}\label{sec:roots}
+For a finite quiver \(Q\), including loops, define on \(\Lambda=\Z^{Q_0}\)
+\[
+ \chi_Q(a,b)=\sum_i a_i b_i-\sum_{h:i\to j}a_i b_j,
+ \qquad B(a,b)=\chi_Q(a,b)+\chi_Q(b,a).
+\]
+The vectors \(e_i\) are the standard basis. A support is connected if its underlying undirected graph is connected; it is strongly connected if every pair of its vertices is joined in both directions by directed paths. A singleton is strongly connected.
+
+Let \(\mathcal J_Q\) contain a real label \(e_i\) for every loopless vertex, and one imaginary label for each nonzero \(\beta\in\N^{Q_0}\) with strongly connected support and
+\[
+ \chi_Q(e_i,\beta)\leq0,\qquad
+ \chi_Q(\beta,e_i)\leq0\quad\text{for every }i.
+\]
+Distinct labels are formal nodes. For labels \(\beta,\gamma\), use the symmetric generalized Cartan entry \(B(\beta,\gamma)\). Let \(\mathfrak g_Q^{\rm nil,+}\) be generated over \(\Q\) by \(e_\beta\), for \(\beta\in\mathcal J_Q\), with relations
+\[
+ (\operatorname{ad}e_i)^{1-B(e_i,\beta)}e_\beta=0
+ \quad(i\text{ real},\ \beta\ne e_i),
+ \qquad [e_\beta,e_\gamma]=0\quad\text{if }B(\beta,\gamma)=0.
+\]
+The second relation is imposed for distinct nodes, with the usual alternating Lie bracket. This is the positive half of the symmetric Borcherds algebra on the formal nodes \cite{Borcherds,Gos}. Its formal root lattice is \(\Z^{(\mathcal J_Q)}\). The homomorphism sending a node to its vector \(\beta\) gives a second, coarse grading by \(\Lambda\). We write \(\mathfrak g_Q^{\rm nil,+}[d]\) for its coarse component and define
+\[
+ R_Q^+=\{d\in\N^{Q_0}\setminus\{0\}:\mathfrak g_Q^{\rm nil,+}[d]\ne0\}.
+\]
+The comparison with object classes uses this coarse grading.
+
+For example, the one-loop quiver has one label \(ne_i\) for every \(n\geq1\). All these generators commute. Its coarse component has dimension one in every positive degree, as required for nilpotent Jordan blocks. 
+
+\begin{proposition}\label{prop:support}
+Let \(W\) be the group of lattice automorphisms generated by \(s_i(a)=a-B(a,e_i)e_i\) at loopless vertices. Put
+\[
+ F_Q=\{0\ne a\in\N^{Q_0}:\operatorname{supp}(a)\text{ is connected},
+ \ B(a,e_i)\leq0\text{ for every }i\}.
+\]
+Then
+\[
+ R_Q^+=\bigl(W\{e_i:i\text{ loopless}\}\ \cup\ W(\pm F_Q)\bigr)
+ \cap\N^{Q_0}.
+\]
+\end{proposition}
+\begin{proof}
+Every positive formal root has connected formal support: subalgebras on disconnected components of an induced diagram commute by the zero-pairing relations. Adjacent nodes have overlapping or adjacent coarse supports, so its coarse support is connected. At a looped vertex the pairing with a nonnegative vector is nonpositive. If a coarse positive root lies outside \(F_Q\), some loopless vertex has positive pairing. Unless the formal root is that real simple root, the corresponding real reflection preserves formal positivity and strictly decreases coarse height \(\sum_i a_i\). Iteration proves one inclusion.
+
+For the reverse inclusion, take \(a\in F_Q\). For each loopless vertex in its support choose the real node with coefficient \(a_i\); for each looped vertex choose the node \(a_i e_i\) with coefficient one. Change the diagonal entries of these finitely many imaginary nodes to two, retaining the off-diagonal entries. This gives an ordinary symmetric generalized Cartan matrix \(C\) and a connected positive vector \(\mu\) whose coarse image is \(a\). Whenever \(\mu_i>1\), the vertex was real and \((C\mu)_i\leq0\).
+
+If \((C\mu)_i>0\), then \(\mu_i=1\). Unless the support is a singleton, integrality and connectedness force this vertex to be joined by one edge to one vertex of coefficient one. Its reflection deletes that leaf. Only the deleted leaf and its coefficient-one neighbour can have their pairings changed. Repeating reaches either a real simple root or the ordinary fundamental imaginary cone. Hence \(\mu\) is an ordinary positive root. The ordinary positive algebra is a quotient of the selected Borcherds positive algebra obtained by adding the extra Serre relations, so the latter has a nonzero component in degree \(\mu\). Setting all other generators to zero gives a retraction from the full presentation to this finite subpresentation. Thus the full coarse component at \(a\) is nonzero. The real Weyl action and the compatibility of the coarse projection with reflections give the stated union of orbits.
+\end{proof}
+
+\section{Field-valued objects and formal families}\label{sec:families}
+Fix \(d\ne0\), put \(D=\sum_i d_i\), and let \(J_Q\) now denote the positive-path ideal of the path algebra; the calligraphic symbol \(\mathcal J_Q\) continues to denote the formal nodes. Define the affine representation scheme \(\Rep(Q,d)\) over \(k\) by one matrix for each arrow. Its frame group is \(G_d=\prod_i\operatorname{GL}_{d_i}\). Let \(N_d\) be the closed subscheme on which every path of length \(D\) acts by zero, and let \(I_d\) be its ideal in the representation coordinate ring.
+
+\begin{lemma}\label{lem:nilgeometry}
+Over any field, joint nilpotence in dimension \(d\) is equivalent to \(J_Q^D=0\). Over any commutative \(k\)-algebra \(A\), a representation on finite locally free vertex modules has nilpotent geometric fibres if and only if, locally on \(\Spec A\), some power of \(I_d\) vanishes on it. Equivalently, locally some power of \(J_Q\) annihilates the family.
+\end{lemma}
+\begin{proof}
+Before it reaches zero, the sequence \(V\supset J_QV\supset J_Q^2V\supset\cdots\) strictly decreases in total dimension. Equality at a nonzero term would contradict eventual nilpotence. This proves the bound over fields.
+
+Choose local frames over \(A\). Fibrewise nilpotence says that every matrix entry of every path of length \(D\) lies in the nilradical of \(A\). There are finitely many such entries. A finitely generated ideal of nilpotent elements is nilpotent: if its generators satisfy \(a_i^{n_i}=0\), its power \(1+\sum_i(n_i-1)\) is zero. If \(I_d^n\) vanishes, every path of length \(Dn\) vanishes by splitting it into \(n\) paths of length \(D\). The converse follows on geometric fibres.
+\end{proof}
+
+Thus the complete family functor is the quotient of the formal completion of \(\Rep(Q,d)\) along \(N_d\) by \(G_d\). Its affine formal coordinate ring is \(\varprojlim_n\mathcal O(\Rep(Q,d))/I_d^n\). On discrete test rings its functor is the union of the functors of these closed thickenings, with local gluing. The maps in this union are induced by the surjections of the coordinate rings of successive thickenings.
+
+The locus of geometrically decomposable field-valued representations is the image of the incidence conditions
+\[
+ e^2=e,\qquad e x_h=x_h e\text{ for every arrow},\qquad e\ne0,1,
+\]
+where \(e=(e_i)_i\) is an endomorphism of the graded vertex space. This image is constructible. Write \(C_d\subset N_d\) for its complement. The absolutely indecomposable family functor consists of the above formal families whose every geometric fibre lies in \(C_d\). 
+
+These constructions descend for a nonsplit species using the same Frobenius data. Extending the equivalence of Proposition~\ref{prop:species} to Ind-categories identifies the formal families with the corresponding finite locally free species families with an algebra action. For example, a rank-one nilpotent Jordan family permits \(t=\varepsilon\) over \(k[\varepsilon]/(\varepsilon^2)\). A reduced one-point counting model does not retain this family.
+
+\section{Degree-zero BPS generators}\label{sec:constant}
+Over \(\C\), let \(\Pi_Q\) be the preprojective algebra of the doubled quiver, with reverse arrows \(h^*\) for \(h\in Q_1\) and relation \(\sum_{h\in Q_1}(hh^*-h^*h)=0\), where \(Q_1\) is the arrow set. Let \(X_d\) be its affine moduli space of semisimple representations of dimension \(d\), and let \(Y_d\subset X_d\) be the closed subspace obtained by setting all original arrows to zero. Thus \(Y_d\) is the ordinary semisimple moduli space of \(Q^{\rm op}\), the quiver obtained by reversing all arrows. These affine moduli spaces are invariant-theoretic quotients of the representation schemes by \(G_d\). The direct-sum map on them is finite \cite[Section 2]{DHSM}.
+
+We use the weight-zero normalization of intersection complexes: on a smooth complex variety of dimension \(2n\) it is \(\Q[2n](n)\). Here \([a]\) denotes cohomological shift, with \(H^j(K[a])=H^{j+a}(K)\), and \(\Q(b)\) is the Tate structure of weight \(-2b\). The BPS (Bogomolny--Prasad--Sommerfield) Lie sheaf has a generalized Kac--Moody presentation whose generators are these normalized intersection complexes in simple preprojective degrees, with the finite diagonal pushforwards in isotropic multiples. The restricted presentation and its graded character are given in \cite[Section 9.3.5, (9.7), proof of Theorem 9.12]{DHSM}. Restriction here is the extraordinary inverse image \(i_d^!\) for \(i_d:Y_d\hookrightarrow X_d\), followed by derived global sections. The inverse image of \(Y_d\) under preprojective semisimplification is the semi-nilpotent stack of that theorem.
+
+\begin{lemma}\label{lem:zeroIC}
+For a generator \(P_d\) in this presentation, \(H^j(Y_d,i_d^!P_d)=0\) for \(j<0\). Its degree-zero space is one-dimensional precisely for a label in \(\mathcal J_Q\), and otherwise is zero. In each nonzero degree-zero generator line the stabilizer in a finite quiver permutation group acts trivially.
+\end{lemma}
+\begin{proof}
+First take a nonreplicated generator \(P_d=\operatorname{IC}(X_d)\), and put \(n=1-\chi_Q(d,d)\). Its simple open set has dimension \(2n\). A representation-type stratum \(S\) of semisimple modules \(\bigoplus_a T_a^{m_a}\), with pairwise nonisomorphic simple \(T_a\), is smooth symplectic of dimension \(2s=2\sum_a(1-\chi_Q(\dim T_a,\dim T_a))\).
+
+The intersection complex is constructible along these complete strata. Indeed the etale Poisson local-quiver model of \cite[Section 3]{BS} splits off the scalar coordinates of its paired loop matrices. Splitting \(A=uI+A_0\), \(B=vI+B_0\) leaves the moment equation independent of \(u,v\), and splits the trace symplectic form. The remaining quotient has no degree-one invariant functions: a linear invariant on a loop is a trace, and an arrow between distinct vertices has nontrivial scalar weight under the vertex group. The trace pairing on the scalar coordinates is nondegenerate since the base field here is \(\C\). The origin in the transverse quotient is a point leaf because the maximal ideal has degrees at least two and the bracket lowers degree by two. The product leaf is therefore the smooth scalar factor. Bellamy--Schedler's identification of representation types with symplectic leaves identifies this factor locally with \(S\). Etale invariance and the product formula for intersection complexes now give the asserted local constructibility.
+
+Under original-arrow scaling by \(\lambda\in\C^*\), the symplectic form is multiplied by \(\lambda\). On two fixed tangent vectors its value is therefore unchanged and also multiplied by \(\lambda\), so it is zero. The fixed locus in a smooth stratum is smooth with fixed tangent space. Since \(Y_d\) is fixed, this gives \(\dim(Y_d\cap S)\leq s\). On a boundary stratum of dimension \(2s\), strict support gives \(\mathcal H^b(P_d|_S)=0\) for \(b\geq-2s\). Compact cohomology on \(Y_d\cap S\) vanishes above degree \(2s\). In the spectral sequence \(H_c^a(Y_d\cap S,\mathcal H^b(P_d|_S))\Rightarrow H_c^{a+b}(Y_d\cap S,P_d)\) all nonzero terms have \(a\le 2s\) and \(b<-2s\). The finite filtration by strata then gives the same vanishing in degrees at least zero on the boundary.
+
+Let \(V\) be the intersection of \(Y_d\) with the simple open set, and \(C=Y_d\setminus V\). The compact-support exact sequence contains
+\[
+ H_c^{-1}(C,P_d)\longrightarrow H_c^0(V,P_d)
+ \longrightarrow H_c^0(Y_d,P_d)\longrightarrow H_c^0(C,P_d)=0.
+\]
+Ordinary pullback to \(C\) and compactly supported pushforward preserve the upper weight bound zero on complexes. Thus \(H_c^{-1}(C,P_d)\) has weights at most minus one. If \(V\ne\varnothing\), it is the smooth irreducible simple \(Q^{\rm op}\)-moduli of dimension \(n\), and \(H_c^0(V,P_d)=H_c^{2n}(V,\Q)(n)\) is its one-dimensional weight-zero top class. Weight strictness makes the obstructing map zero. If \(V\) is empty, the same argument gives zero. The same sequence gives \(H_c^j(Y_d,P_d)=0\) for \(j>0\), since the open contribution is \(H_c^{j+2n}(V,\Q)(n)=0\). Verdier duality and the self-duality of the weight-zero intersection complex identify these compact groups with the duals of \(H^{-j}(Y_d,i_d^!P_d)\).
+
+The dimension vectors of simple quiver representations are characterized by strong connectivity and the two Euler inequalities, apart from loopless vertex simples and the isotropic cycle exception \cite{LBP}. For a directed cycle the only simple vector is the all-one primitive vector. Its isotropic multiples are supplied by the replicated generators. For an isotropic vector satisfying the two Euler inequalities, the identity \(\chi_Q(d,d)=\sum_i d_i\chi_Q(e_i,d)=\sum_i d_i\chi_Q(d,e_i)=0\) forces equality on the support in both sets of inequalities. Summing \(\chi_Q(d,e_i)=0\) over that support gives \(\sum_j d_j(\operatorname{outdeg}(j)-1)=0\), with outdegree counted in the induced subquiver. Strong connectivity gives outdegree at least one on a support with multiple vertices. On a singleton the equality forces one loop. Thus every vertex has exactly one outgoing arrow, and strong connectivity gives exactly one incoming arrow. The support is a directed cycle, and simplicity forces dimension one at every vertex. This gives exactly \(\mathcal J_Q\).
+
+For an isotropic simple preprojective degree \(\delta\), let \(u_n:X_\delta\to X_{n\delta}\) send a semisimple representation to its \(n\)-fold direct sum. For the generator \(u_{n,*}\operatorname{IC}(X_\delta)\), take the actual scheme-theoretic fibre product with \(Y_{n\delta}\). Its reduction is \(Y_\delta\), since a direct sum has zero original arrows if and only if each summand does. Mixed Hodge modules ignore nilpotent thickenings; finite proper base change therefore identifies the restricted replicated generator with the same cohomology, without a shift.
+
+On a nonempty simple open set every quiver permutation preserves the complex top orientation, hence acts by one on the top class. In the cycle case the same conclusion holds for replicated lines: on the open set where all reverse arrows are invertible, these arrows give a natural isomorphism between cycle rotation and the identity functor. The preprojective relation supplies compatibility with original arrows. The normalized constant and dualizing complexes, their direct images and canonical primitive inclusion respect this natural isomorphism. Thus rotation acts trivially on the primitive line. The dimensional-reduction identification is natural for permutations preserving the original/reverse cut \cite[Appendix A]{DavDR}, so it introduces no extra stabilizer character.
+\end{proof}
+
+\begin{proposition}\label{prop:constant}
+For every finite split quiver, its jointly nilpotent Kac polynomial satisfies
+\[
+ A^{\rm nil}_{Q,d}(T)\in\N[T],\qquad
+ A^{\rm nil}_{Q,d}(0)=\dim\mathfrak g_Q^{\rm nil,+}[d].
+\]
+\end{proposition}
+\begin{proof}
+The restricted BPS presentation and (9.7) of \cite{DHSM} identify the polynomial with the cohomological character of the semi-nilpotent restricted Lie algebra. The generators have no negative cohomology by Lemma~\ref{lem:zeroIC}; odd cohomology vanishes by \cite[Corollary 11.12]{DHSM}, including the finite replicated generators. Its character therefore has nonnegative coefficients.
+
+To pass the presentation through restriction, use polarizable pure weight-zero Hodge modules with direct-sum convolution. Finite direct sum preserves this semisimple category. Kernels, images and quotients of its morphisms split. The functor \(\bigoplus_d H^*(Y_d,i_d^!-)\) is additive and strong symmetric monoidal: direct sum is finite, its inverse image of \(Y\) is \(Y\times Y\) after reduction, and proper base change and Kunneth give the required isomorphism. It consequently preserves the split images defining free Lie powers, relation images and their quotients. Each fixed object degree involves finitely many terms. Hence the restricted presentation is the presentation on the restricted generators, with graded Koszul symmetry.
+
+All generator degrees are nonnegative. Degree zero of the free Lie algebra and of its relation ideal therefore uses only degree-zero generators. Lemma~\ref{lem:zeroIC} identifies them, equivariantly, with one generator for every node in \(\mathcal J_Q\). The Serre pairings remain \(B\). Thus the degree-zero Lie algebra is \(\mathfrak g_Q^{\rm nil,+}\), proving the constant-term identity.
+\end{proof}
+
+\section{Equivariant counting}\label{sec:trace}
+On \(X_d\), let \(p_d\) forget reverse arrows, with target the ordinary \(Q\)-moduli \(\mathcal M_{Q,d}\). Let \(o_d\) also denote the inclusion of its zero-arrow point, \(Z_d=p_d^{-1}(o_d)\), and \(j_d:Z_d\hookrightarrow X_d\). Let \(K_d\) be the normalized BPS Lie sheaf of \cite{DHSM}. The independently defined Lie object is
+\[
+ \mathfrak n_Q^S=\bigoplus_{d\ne0}H^*(Z_d,j_d^!K_d).
+\]
+Write \(\mathfrak n_{Q,d}^S=H^*(Z_d,j_d^!K_d)\) for the summand in dimension \(d\). The bracket is induced by the BPS bracket and saturated direct-sum restriction. The support \(Z\) corresponds to preprojective representations whose original \(Q\)-representation is nilpotent. The condition passes to subquotients. In an extension with subobject killed by \(J_Q^a\) and quotient killed by \(J_Q^b\), the image of \(J_Q^b\) lies in the subobject, so \(J_Q^{a+b}\) kills the extension. A representation satisfies it precisely when all constituents of its preprojective semisimplification do. Hence its stack is the inverse image of \(Z_d\) under semisimplification. The inverse image of \(Z_{d+e}\) under direct sum is \(Z_d\times Z_e\) on reduced spaces, since nilpotence of a direct sum is equivalent to nilpotence of both summands.
+
+We use the following character normalization. For a cohomologically graded mixed-Tate structure \(H=\bigoplus_jH^j\) with a finite-order automorphism \(g\), set
+\[
+ \mathcal E_g(H;T)=\sum_{j,k}(-1)^j\Tr(g\mid\Gr^W_{2k}H^j)T^k.
+\]
+Here \(W\) is the increasing weight filtration and \(\Gr^W_{2k}=W_{2k}/W_{2k-1}\). The compactly supported class of the affine line is \(T\). When the automorphism is omitted it is the identity. Write \(\mathcal E_g^c(X;T)\) for the character of \(H_c^*(X,\Q)\). For quotient stacks these characters are expanded in \(T^{-1}\), with finite coefficients in each cohomological degree.
+
+\begin{lemma}\label{lem:arithmetic}
+Let \(\sigma\) be a finite quiver permutation and \(\sigma d=d\). The above Lie algebra has only even, nonpositive cohomological degrees, and
+\[
+ a_{Q,\sigma,d}(q)=\sum_{r\geq0}q^r
+ \Tr\bigl(\sigma\mid H^{-2r}(Z_d,j_d^!K_d)\bigr).
+\]
+The left side counts isomorphism classes of absolutely indecomposable jointly nilpotent representations for the descent defined by \(\sigma\operatorname{Fr}_q\). The sum is finite. Its degree-zero Lie algebra is equivariantly isomorphic to \(\mathfrak g_Q^{\rm nil,+}\).
+\end{lemma}
+\begin{proof}
+We first compare weighted characters with counts in every characteristic. For \(x\in N_d\), the socle at vertex \(i\) is \(\Soc_i(x)=\bigcap_{h:i\to j}\ker x_h\) in the vertex space. If there are no outgoing arrows this is the entire space. Stratify by its dimensions \(r_i\), then stratify the quotient representation of dimension \(w=d-r\) by socle dimensions \(s_i\). The kernel is a subbundle on each constant-rank stratum. Over the Grassmannian of the socle subspaces, choose local complements. Arrow matrices are
+\[
+ x_h=\begin{pmatrix}0&B_h\\0&y_h\end{pmatrix}.
+\]
+Put \(t_i=\sum_{h:i\to j}r_j\). The full socle is exactly the chosen subspace if and only if the induced map
+\(\Soc_i(y)\to\bigoplus_{h:i\to j}k^{r_j}\)
+is injective. Hence the lift is an affine torsor of dimension \(\sum_i(w_i-s_i)t_i\) over the product of injection spaces \(\operatorname{Inj}(s_i,t_i)\). These are associated bundles, not necessarily global products. Their structure groups are connected general linear and parabolic groups. The transition maps on each fibre act trivially on rational compactly supported cohomology because they belong to connected complex linear groups. The Grassmannian has affine Schubert cells. An injection space is the frame bundle of the tautological subspace over a Grassmannian, and its fibre is a general linear group. The latter has mixed-Tate cohomology by its decomposition into Bruhat cells with torus factors. These locally trivial bundles and the affine lift torsors therefore preserve the mixed-Tate property by the compact-support spectral sequence. For a cyclic permutation of \(b\) identical cohomology factors the supertrace on the tensor product equals the supertrace of the composite with weights multiplied by \(b\): on a homogeneous basis only tuples constant along the cycle contribute, and the Koszul sign times the cohomological parity is the parity of that basis vector. This yields the substitution \(T\mapsto T^b\) in the fibre characters. Since a nonzero nilpotent representation has nonzero socle, \(\sum_iw_i<\sum_i d_i\). This proves mixed-Tate cohomology and the point-count/weighted-character comparison by induction. For a vertex orbit of length \(\ell\), Grassmann and injection formulas are evaluated at \(q^\ell\). Tensor permutations carry their Koszul signs. Lang's theorem removes the semilinear twists in each fibre. This establishes the equivariant comparison in every finite characteristic.
+
+The recursion can be written explicitly. Let \(S_{d,r}\) be the exact-socle stratum and \(n_{d,r}^{\sigma}(T)=\mathcal E_\sigma^c(S_{d,r};T)\) when \(d,r\) are \(\sigma\)-fixed. Its initial conditions are \(n_{0,0}^{\sigma}=1\) and \(n_{d,0}^{\sigma}=0\) for \(d\ne0\). In each orbit factor, \(i\) is a representative of \(O\), \(|O|\) its size, and \(w=d-r\). The Gaussian polynomial is \(\genfrac{[}{]}{0pt}{}{n}{r}_X=\prod_{a=0}^{r-1}(X^{n-a}-1)/(X^{r-a}-1)\) for \(0\leq r\leq n\). Empty products are one, and an injection factor is zero for \(s_i>t_i\). For \(r\ne0\),
+\begin{align*}
+ n_{d,r}^{\sigma}(T)
+ &=\prod_{O\in Q_0/\langle\sigma\rangle}\genfrac{[}{]}{0pt}{}{d_i}{r_i}_{T^{|O|}}
+ \sum_{\substack{0\leq s\leq w\\\sigma s=s}}
+ n_{w,s}^{\sigma}(T)\,T^{\sum_i(w_i-s_i)t_i}\\[-2pt]
+ &\hspace{12mm}\cdot\prod_{O\in Q_0/\langle\sigma\rangle}
+ \prod_{a=0}^{s_i-1}(T^{|O|t_i}-T^{|O|a}).
+\end{align*}
+The identical recursion counts \(S_{d,r}^{\sigma\operatorname{Fr}_q}\) on setting \(T=q\). Nonstable strata occur in nontrivial permutation orbits and have trace zero.
+
+Let \(\operatorname{Inj}(d_i,N)\) be the space of injections from a fixed \(d_i\)-dimensional space into a fixed \(N\)-dimensional space. The compact character of \([N_d/G_d]\) is obtained from \((N_d\times\prod_i\operatorname{Inj}(d_i,N))/G_d\) by dividing the character by \(T^{N\sum_i d_i}\) and letting \(N\) tend to infinity. The approximants are associated bundles over products of Grassmannians. The complement of the injection locus has codimension at least \(N-\max_i d_i+1\), so the normalized error tends to zero in the completion in \(T^{-1}\). Equivalently the compact character of \(BG_d\) is the inverse of \(\prod_O |\operatorname{GL}_{d_i}(\F_{q^{|O|}})|\) after evaluation at \(T=q\), since \(H^*(B\operatorname{GL}_{d_i})\) is generated by the Chern classes of weights \(2,4,\ldots,2d_i\), and compact support adds the twist and shift by the stack dimension \(-d_i^2\). Lang's theorem gives exactly the same denominator on the point side. Thus the weighted character of this quotient agrees with the mass for every twisted Frobenius. Mass means the sum of reciprocals of automorphism-group orders over isomorphism classes.
+
+Apply this to the stack \(\mathcal E_d=[\{(x,f):x\in N_d,\ f\in\End_Q(x)\}/G_d]\). For a fixed eigenvalue and colored Jordan multiplicities \(m_{i,u}\), the radical quotient of \(\End_{k[t]}(\bigoplus_{i,u}(k[t]/t^u)^{m_{i,u}})\) is
+\(\prod_u\End_k(\bigoplus_i k^{m_{i,u}})\).
+For a length \(u\), the multiplicity space of a \(k[t]\)-module is \(\ker t^u/(\ker t^{u-1}+t\ker t^{u+1})\). On an individual Jordan block this quotient has dimension one exactly at its length. The radical quotient of the centralizer acts on these spaces. Its product decomposition follows from the local endomorphism rings \(k[t]/t^u\) of the mutually nonisomorphic blocks and the radical formula for a Krull--Schmidt decomposition. The maps on the arrow blocks surject onto all maps between multiplicity spaces, by lifting matrices of scalars to maps between equal-length blocks. If the multiplicity representations are nilpotent, products of some common length land in the radical of the centralizer of \(t\) on the total vertex space. A further power vanishes by nilpotence of that radical. The converse follows by passing to its quotient.
+
+The commuting-arrow lifts are affine spaces. The kernel of the map of vertex centralizers onto the general linear groups of the multiplicity spaces is \(1+\rad\) of the vertex centralizer algebra. This group is unipotent and is an affine space as a variety. The compact character of the fibre quotient is \(T^{a-b}\), with \(a\) the dimension of the arrow-lift space and \(b\) the dimension of the unipotent kernel. This follows from the affine-space character and the compact classifying-space factor \(T^{-b}\) of a unipotent group. The trace on each top affine-space class is trivial under algebraic reparametrizations. The corresponding mass is \(q^{a-b}\) by Lang's theorem. With \(m_u=(m_{i,u})_i\), the exponent is
+\[
+ a-b=\sum_u\chi_Q(m_u,m_u)
+          -\sum_{u,v}\min(u,v)\chi_Q(m_u,m_v).
+\]
+Indeed a homomorphism from a length-\(u\) block to a length-\(v\) block is determined by an element annihilated by \(t^u\), a space of dimension \(\min(u,v)\). Summing over arrows gives the total lift dimension before subtracting the equal-length multiplicity maps. Summing over vertices gives the analogous two dimensions for the centralizer. The remaining factors are the characters of \([N_{m_u}/G_{m_u}]\). Permutation of factors gives the same orbit substitution as in the socle calculation.
+
+For several distinct eigenvalues use their ordered configuration space, and attach a nonzero collection of block multiplicities to each position. The sum of the vertex dimensions over all positions is \(d\), so the number of positions and the possible multiplicity lists are bounded. Generalized eigenspace projectors are obtained by the Chinese remainder identity for the powers of the distinct linear factors. Over the complex ordered configuration space these projectors give the product with the fixed-eigenvalue stacks. The symmetric group on the positions acts by permuting the eigenvalues and the labels. Over a finite field the same description on geometric points, with semilinear descent, suffices to compute mass.
+
+The ordered configuration space is the complement of the pairwise diagonals in affine space. The alternating complex for their union has one term for each subset of diagonals, with the permutation sign on that subset. Each intersection is an affine space on the blocks of the resulting equality partition. In the twisted trace only stable subsets contribute. On the point side, for a fixed point of the twisted Frobenius, the set of diagonals containing it is a union of permutation cycles. Summing the signed traces over invariant subsets of these cycles gives \(0\) when that set is nonempty and \(1\) otherwise. Indeed a cycle of length \(b\) contributes \((-1)^b(-1)^{b-1}=-1\) when included. On a stable intersection with \(c\) free coordinate blocks the twisted point count and weighted trace are both \(q^c\). This proves the equivariant comparison for configurations and gives mixed-Tate cohomology by the same complex.
+
+Taking a finite quotient on the cohomology side takes rational invariants, hence averages traces over permutations. On the point side a torsor for a constant finite group over a finite field is specified by a Frobenius permutation up to conjugacy. For each such permutation the weight is the inverse of the order of its centralizer. Thus the mass of the quotient is the same average of twisted masses. Applying these two averages to the products with the labelled Jordan strata proves
+\[
+ \mathcal E_\sigma^c(\mathcal E_d;q)
+  =\#\mathcal E_d^{\sigma\operatorname{Fr}_q}.
+\]
+The strata and the affine and classifying-space factors also give mixed-Tate compactly supported cohomology in each degree.
+
+The common potential
+\[
+ \sum_{h:i\to j}\Tr(f_jx_h y_h-f_i y_hx_h)
+\]
+where \(x_h:V_i\to V_j\), \(y_h:V_j\to V_i\), and \(f_i\in\End(V_i)\), is defined on the smooth product of the three matrix spaces. Both cuts use the restriction \(x\in N_d\) in their bases. In \cite[Theorem 3.7 and the restricted formula following it]{DavInt}, cohomology of the monodromic vanishing cycles of the ambient constant complex restricted to the preimage of that base is the compact cohomology of the common zero locus of the linear coefficients, tensored by \(\mathbb L\) to the rank of the cut. For the \(f\)-cut this rank is \(\sum_i d_i^2\), and for the \(y\)-cut it is \(\sum_{h:i\to j}d_id_j\). Cutting the vertex variables \(f_i\) imposes the preprojective relation; cutting the reverse variables \(y_h\) imposes \(f_jx_h=x_hf_i\). Write \(\mathfrak M_{\Pi_Q,d}^{S}\) for the inverse image of \(Z_d\) under the semisimplification morphism. Dividing the two Tate factors gives
+\[
+ R\Gamma_c(\mathfrak M_{\Pi_Q,d}^{S},\Q)\otimes\mathbb L^{\chi_Q(d,d)}
+ \simeq R\Gamma_c(\mathcal E_d,\Q),\qquad \mathbb L=\Q(-1)[-2].
+\] The two cuts use the same restricted vanishing-cycle object. Both isomorphisms are equivariant because the restriction, vector bundle projections and vanishing-cycle comparison maps commute with the permutation of vertices and arrows. The complex orientation of each cut fibre fixes its Tate generator.
+
+The relative Poincar\'e--Birkhoff--Witt (PBW) map of \cite[Theorem 1.7, Corollary 1.8 and Section 8.3.2]{DHSM} is the symmetric product of the inclusions of the BPS Lie sheaf and its Chern-class copies, mapped by Hall multiplication. The parity convention uses \(\chi_Q\bmod 2\), which is invariant under the quiver permutation. The primitive inclusions are obtained by adjunction, duality and perverse truncation on the simple loci and, for the isotropic copies, by the fundamental-class map on the punctual commuting locus followed by the diagonal pushforward \cite[Theorem 6.6]{DavPur}\cite[Appendix A, Proposition A.4]{DavPW}. These maps commute with relabelling because their loci and canonical complex orientations are preserved. The total determinant \(\bigotimes_i\det(V_i)\) is permutation equivariant and has scalar weight \(\sum_i d_i>0\) on the component of degree \(d\ne0\). Its first Chern class and the Hall correspondences therefore commute with relabelling. The dimensional-reduction sign in \cite[Section 8.2]{DHSM} depends only on total dimension. Consequently the PBW isomorphism is equivariant.
+
+In the relative isomorphism the symmetric algebra uses direct-sum convolution. Apply extraordinary pullback to the saturated locus \(Z\), then take global cohomology. The direct-sum square is Cartesian on reduced spaces, and finite proper base change and K\"unneth commute with these symmetric products. With the virtual normalization \(\mathbb L^{\chi_Q(d,d)}\) on the compact side, the dual of the resulting compact cohomology is
+\[
+ \operatorname{Sym}\bigl(\mathfrak n_Q^S\otimes H^*(B\mathbb G_m,\Q)\bigr).
+\]
+Here \(\operatorname{Sym}\) uses cohomological parity. At fixed dimension, symmetric degree is bounded by total dimension, and the Chern powers are finite in each cohomological truncation. The symmetric-degree-one summand with zero Chern power embeds each \(\mathfrak n_{Q,d}^S\) as a mixed-Tate direct summand of the dual compact cohomology of \(\mathcal E_d\). It is finite-dimensional because the BPS Lie sheaf is constructible in fixed dimension and \(Z_d\) is of finite type. On dualizing, \(H^*(B\mathbb G_m,\Q)\) contributes the series \(\sum_{b\ge0}T^{-b}\). The other factor has the inverse weight, with unchanged cohomological parity.
+
+Use formal monomials \(x^d\) with \(x^a x^b=x^{a+b}\), completed in the total dimension. For \(F=\sigma\operatorname{Fr}_q\), set \(Z_F(x)=\sum_{\sigma d=d}\#\mathcal E_d^F x^d\). For a descended object \(M\), the contribution to the mass is \(|\End(M)|/|\operatorname{Aut}(M)|\). In a Krull--Schmidt decomposition, a summand of multiplicity \(b\) and residue field \(\F_{q^u}\) gives a matrix block in the radical quotient. Cancelling the common factor from the radical leaves \(\prod_{j=1}^b(1-q^{-uj})^{-1}\) for this block. The formal identity
+\[
+ \sum_{b\ge0}\frac{z^b}{\prod_{j=1}^b(1-v^j)}
+   =\prod_{j\ge0}(1-v^jz)^{-1}
+\]
+follows by comparing coefficients in \((1-z)f(z)=f(vz)\) with \(f(0)=1\). Use \(v=q^{-u}\) and take \(z\) to be the monomial of the descended indecomposable. This gives
+\[
+ \log Z_F(x)=\sum_{n\geq1}\frac{1}{n(1-q^{-n})}
+ \sum_{\substack{[U]\text{ geometric nilpotent indecomposable}\\F^nU\simeq U}}
+ x^{\sum_{a=0}^{n-1}\sigma^a\dim U}.
+\]
+Indeed an orbit of length \(u\) contributes at logarithmic indices \(n=ub\), for \(b\ge1\), with factor \(1/(b(1-q^{-ub}))\). The inner sum in the displayed formula counts each of the \(u\) members at that index. The sum of their dimension vectors around the orbit is independent of the starting member, and repetition \(b\) times gives the displayed exponent.
+
+For an orbit of geometric indecomposables, its direct sum is a Frobenius-stable geometric isomorphism class. Lang's theorem for the frame group gives existence of a rational form, and Lang's theorem for its automorphism group gives uniqueness. The latter group is connected since it is the nonempty open set of units in the endomorphism vector space. The descended direct sum is indecomposable since the orbit is transitive and Krull--Schmidt makes the geometric summands unique as a multiset. Conversely, the radical quotient of a rational indecomposable is a finite field. After extension to the algebraic closure it is a product of fields permuted transitively by Frobenius, which shows that the geometric summands occur once and that their orbit length is the residue-field degree. To compare this logarithm with PBW, write \(C_{\sigma,d}(T)=\mathcal E_\sigma((\mathfrak n_{Q,d}^S)^\vee;T)\) on stable degrees. The dimension torus acts on degree \(e\) by \(x^e\). In a graded symmetric algebra the logarithm of the supertrace of an operator \(g\) is \(\sum_{n\ge1}\operatorname{str}(g^n)/n\). This follows by multiplying the geometric series on even eigenlines and \(1-\lambda\) on odd eigenlines, with \(\lambda\) the eigenvalue. For \(g=x\sigma\), a degree \(e\) contributes to the trace of \(g^n\) only when \(\sigma^ne=e\), and the product of its dimension scalars is \(x^{e+\sigma e+\cdots+\sigma^{n-1}e}\). The \(n\)-th power also substitutes \(q^n\) for the weight variable \(q\), and its Chern-class factor is \((1-q^{-n})^{-1}\). The PBW logarithm thus replaces the inner sum by
+\[
+ \sum_{\sigma^ne=e}
+    C_{\sigma^n,e}(q^n)x^{e+\sigma e+\cdots+\sigma^{n-1}e}.
+\]
+The mass logarithm has the same expression with \(a_{Q,\sigma^n,e}(q^n)\) in place of \(C_{\sigma^n,e}(q^n)\), by the stable-class descent just proved. Induct on \(\sum_i d_i\) simultaneously for all powers of \(\sigma\) and all prime powers \(q\). The zero degree contributes no primitive term. A term of logarithmic index \(n\ge2\) in degree \(d\) comes from a degree of total size \(\sum_i d_i/n\). The induction cancels all these terms, leaving the equality \(C_{\sigma,d}(q)=a_{Q,\sigma,d}(q)\) in the term of index one.
+
+Reverse-arrow scaling contracts \(X_d\) relatively onto \(\mathcal M_{Q,d}\). For the weakly equivariant pure complex \(K_d\), the contraction lemma \cite[Lemma 6]{Braden}, applied after a homogeneous closed embedding, gives
+\(Rp_{d,*}K_d\simeq s_d^*K_d\), where \(s_d:\mathcal M_{Q,d}\to X_d\) sets reverse arrows to zero. The left expression has weights bounded below by zero, and the right expression has weights bounded above by zero. Thus it is pure of weight zero. Original-arrow scaling contracts its target to \(o_d\), so
+\[
+ R\Gamma(Z_d,j_d^!K_d)\simeq o_d^!Rp_{d,*}K_d
+ \simeq R\Gamma_c(\mathcal M_{Q,d},s_d^*K_d).
+\]
+The first is the Verdier dual of ordinary pullback base change for \(Rp_{d,!}\). For the second, the contracted complex is weakly equivariant under original-arrow scaling, and the compact-support contraction lemma identifies its costalk at zero with compact global cohomology. Both scaling actions preserve the moment relation, the IC generators and the diagonal maps, hence the BPS sheaf is weakly equivariant. Each contraction is obtained by the positive grading of the affine coordinate ring: the spectrum of the degree-zero subring is the fixed space, and finitely many positive-weight homogeneous generators give the embedding into a positive-weight vector bundle used in Braden's lemma. The two expressions give opposite weight bounds. Therefore its \(j\)-th cohomology is pure of weight \(j\). A pure mixed-Tate structure has even weight, so odd cohomology vanishes. At \(\sigma=1\) the comparison is consequently a finite Laurent polynomial with nonnegative dimension coefficients. The nonnegative-power part has integer coefficients, so subtraction from the integer count shows that the negative-power part takes integer values at every prime power. If this part were nonzero, its highest power would dominate for large \(q\), while all its powers tend to zero. Its absolute value would therefore be strictly between zero and one for sufficiently large \(q\). Hence positive cohomological degrees vanish. Duality negates the weights and cohomological degrees, so \(H^{-2r}\) contributes \(q^r\) to the character of the dual. Its permutation trace agrees with the trace on the original space because rational finite-order characters are invariant under inversion. This gives the asserted formula.
+
+The contractions give, for each pure generator,
+\[
+ R\Gamma(Z_d,j_d^!P_d)\simeq R\Gamma_c(\mathcal M_{Q,d},s_d^*P_d).
+\] The pure generator is self-dual by its weight-zero normalization and finite diagonal pushforward. This self-duality may be taken equivariant by averaging a polarization over the finite stabilizer, since the sum of polarizations of the same weight remains a polarization. Verdier duality identifies its degree-zero space with the dual of the degree-zero costalk cohomology for the opposite half-arrow restriction in Lemma~\ref{lem:zeroIC}. The stabilizer action on each nonzero line is trivial. The split-image argument in Proposition~\ref{prop:constant} transports the Serre presentation before taking degree zero. All generator degrees here are nonpositive, so again only degree-zero inputs contribute to degree-zero relations. This gives the equivariant Lie isomorphism asserted in the lemma.
+\end{proof}
+
+\section{Frobenius on the coefficient spaces}
+Let \(a_\alpha(m)\) be the number of absolutely indecomposable isomorphism classes in \(\A_{\F_{q^m}}\) of full class \(b_{\F_{q^m}}\alpha\). For the finite quiver associated with its support and integers \(r\ge0\), let
+\[
+ E_{d,r}=\Hom_{\rm MHS}\bigl(\Q(r),H^{-2r}(Z_d,j_d^!K_d)\bigr).
+\]
+Here \(\operatorname{MHS}\) denotes rational mixed Hodge structures. These are finite-dimensional rational vector spaces, and only finitely many are nonzero for fixed \(d\). The bracket maps \(E_{d,r}\otimes E_{e,s}\) into \(E_{d+e,r+s}\). If \(\rho(g)=(g^{-1})^*\) is the left action on cohomology, set \(\gamma=\rho(\sigma^{-1})\). For a prime \(\ell\) different from the characteristic, put
+\[
+ \mathfrak L_d=\bigoplus_{r\geq0}E_{d,r}\otimes_\Q\Q_\ell(-r),
+ \qquad F|_{E_{d,r}\otimes_\Q\Q_\ell(-r)}=q^r\gamma.
+\]
+The Tate twist here has geometric Frobenius \(q^r\). This defines the Artin--Tate realization of the rational coefficient spaces and their graded bracket.
+
+\begin{theorem}\label{thm:main}
+Let \(\A\) be an essentially small, Hom- and \(\Ext^1\)-finite, hereditary abelian length category over \(\F_q\), and let \(\alpha\ne0\) be an effective class in \(K_0(\A)\). Then
+\[
+ a_\alpha(m)=\Tr(F^m\mid\mathfrak L_d)
+ =\sum_{r\geq0}q^{mr}\Tr(\gamma^m\mid E_{d,r})\qquad(m\geq1).
+\]
+There is an equivariant graded Lie isomorphism
+\(\bigoplus_{d\ne0}E_{d,0}\simeq\mathfrak g_Q^{\rm nil,+}\),
+whose degree-\(d\) restriction identifies the corresponding vector spaces.
+If the simples in the support of \(\alpha\) have endomorphism field \(k\), then
+\[
+ A_\alpha(T)=\sum_r\dim E_{d,r}T^r\in\N[T],\qquad
+ a_\alpha(m)=A_\alpha(q^m),\qquad
+ A_\alpha(0)=\dim\mathfrak g_Q^{\rm nil,+}[d].
+\]
+In this split case, \(A_\alpha\ne0\) if and only if \(d\in R_Q^+\).
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:species} and its compatible extensions identify the field-valued counting groupoids with the fixed quiver form. Apply Lemma~\ref{lem:arithmetic} with \((q^m,\sigma^m)\). Rational finite-group characters take equal values on an element and its inverse, so the displayed Frobenius convention gives the same count. The bracket takes cohomological degrees \(-2r,-2s\) to \(-2(r+s)\). The identification \(\Q(r)\otimes\Q(s)=\Q(r+s)\) gives the bracket on the multiplicity spaces, and multiplication by \(q^{r+s}\) agrees with the product \(q^rq^s\) of the two Frobenius factors. The zero-degree assertion is the equivariant presentation in that lemma. In the split case \(\gamma=1\); Proposition~\ref{prop:constant} gives the stated polynomial and its constant term.
+
+For the support assertion, a nonzero constant term makes the polynomial nonzero. Conversely all imaginary generator degrees in the full restricted BPS presentation lie in \(F_Q\): for a simple preprojective module, incoming maps at a loopless vertex are surjective and outgoing maps are injective unless it is that vertex simple. The preprojective relation makes their composite zero, giving \(B(d,e_i)\leq0\). Looped vertices satisfy it automatically. The reflection-height argument of Proposition~\ref{prop:support} therefore bounds the entire graded support by \(R_Q^+\), while its degree-zero subalgebra already has that support. This proves the converse.
+\end{proof}
+
+\begin{corollary}
+Let \(h\) be the order of \(\gamma\) on the finitely many spaces for a fixed \(d\). For \(a\in\Z/h\Z\), let \(P_{d,a}(T)\) denote the polynomial for extension degrees \(m\equiv a\bmod h\). For a polynomial \(P\) and \(r\ge0\), write \([T^r]P\) for the coefficient of \(T^r\), with value zero when that power is absent. Then
+\[
+ [T^r]P_{d,a}=\Tr(\gamma^a\mid E_{d,r})\in\Z,\qquad
+ a_\alpha(m)=P_{d,m\bmod h}(q^m).
+\]
+In particular,
+\(
+ P_{d,a}(0)=\Tr(\gamma^a\mid\mathfrak g_Q^{\rm nil,+}[d]).
+\)
+A polynomial \(P\in\Q[T]\) satisfies \(a_\alpha(m)=P(q^m)\) for every \(m\) if and only if \(\gamma\) is trivial on every \(E_{d,r}\). In that case \(P\in\N[T]\).
+\end{corollary}
+\begin{proof}
+The trace formula of Theorem~\ref{thm:main} gives the stated polynomial, and its values on the infinitely many distinct \(q^m\) in the prescribed residue class determine it uniquely. Each trace is rational and is a sum of roots of unity, hence is an integer. If one polynomial works on all extensions, its agreement with each \(P_{d,a}\) on an infinite residue subsequence implies that all the phase polynomials are identical. Their coefficients therefore equal those at \(a=0\), which are dimensions. Averaging \(\Tr(\gamma^a)\) over \(a\) gives the invariant dimension; equality with the full dimension forces every coefficient representation to be trivial. The reverse implication follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+For a nonsplit category the geometric absolutely indecomposable support is still \(R_Q^+\): extend to a finite field that kills the permutation on the chosen support and apply the split assertion. The count over the original field may vanish because it is a trace rather than a dimension.
+
+The Lie construction is natural under linear species isomorphisms. Changes of arrow bases belong to the connected product \(\prod_{i,j}\operatorname{GL}_{a_{ij}}\), where \(a_{ij}\) is the arrow multiplicity. Acting by the inverse transpose on reverse arrows preserves the moment relation, the two cuts and the Hall correspondences. Hence it preserves the canonical BPS construction. The induced maps on the BPS cohomology are locally constant in the arrow-basis group parameter. Since this group is connected, they all agree with the identity map. The resulting root and coefficient spaces are therefore independent of these basis choices. The root presentation depends on the dimensions of the split arrow spaces.
+
+For infinitely many simple classes the global permutation action need not have finite order. All phase and finiteness assertions above are for a fixed finite support. Finite supports embed by extension by zero, and the constructions agree in every degree already supported there. This yields the corresponding locally finite system without a uniform global period.
+
+\subsection{Coefficients, degree and leading term}
+
+\begin{proposition}
+For every \(r\ge0\) and \(a\in\Z/h\Z\),
+\[
+ \bigl|[T^r]P_{d,a}\bigr|\le [T^r]P_{d,0}=\dim_\Q E_{d,r}.
+\]
+For a nonzero polynomial its degree is the largest exponent with nonzero coefficient, and the coefficient at that exponent is its leading coefficient. Set \(\deg 0=-\infty\). If \(P_{d,a}\ne0\), its degree is the largest \(r\) with \(\Tr(\gamma^a\mid E_{d,r})\ne0\), and its leading coefficient is a positive integer. Moreover,
+\[
+ \deg P_{d,a}\le \deg P_{d,0}\le 1-\chi_Q(d,d).
+\]
+\end{proposition}
+\begin{proof}
+Over \(\C\) the eigenvalues of the finite-order operator \(\gamma^a\) are roots of unity. The triangle inequality bounds the absolute value of their sum by the dimension of the space. Taking \(a=0\) gives equality with the dimension. Thus every power that occurs in \(P_{d,a}\) occurs in \(P_{d,0}\). The leading nonzero trace is positive because it determines the sign at all sufficiently large positive arguments, and the values at \(q^m\) in this residue class are counts.
+
+The polynomial \(P_{d,0}\) is the jointly nilpotent Kac polynomial \(A^{\rm nil}_{Q,d}\). Indeed, after a splitting extension the permutation is the identity, and equality on the resulting infinite subsequence identifies the two polynomials. Let \(A_{Q,d}\) be the ordinary Kac polynomial, which counts all absolutely indecomposable representations of \(Q\) of dimension \(d\). Absolute indecomposability for a nilpotent representation is the same in the nilpotent category and in the full representation category. A direct summand of a nilpotent representation is nilpotent, also after scalar extension. Consequently \(0\le P_{d,0}(q^m)\le A_{Q,d}(q^m)\) along the splitting subsequence. If \(P_{d,a}\ne0\), then \(P_{d,0}\ne0\) and \(A_{Q,d}\ne0\). The ordinary degree formula is \(\deg A_{Q,d}=1-\chi_Q(d,d)\) \cite[Theorem 1.4 and Proposition 1.3]{HLRV}. Comparing growth along that subsequence gives the last inequality.
+\end{proof}
+
+ For an acyclic \(Q\), every path has length less than \(|Q_0|\), so every representation is jointly nilpotent. In that case \(P_{d,0}=A_{Q,d}\), and when it is nonzero the ordinary monicity and degree formula apply.
+
+\begin{proposition}
+Take two vertices with two arrows in each direction and \(d=(1,1)\). Then \(A^{\rm nil}_{Q,d}(T)=2+2T\). Over a splitting field, the positive-degree coefficient space \(E_{d,1}\) has dimension two. The ordinary Kac polynomial in this case has degree three.
+\end{proposition}
+\begin{proof}
+Over a finite field each of the four arrow maps is a scalar. If a nonzero arrow occurs in each direction, their two-step composite is a nonzero scalar and its iterates violate nilpotence. If all arrows in one direction vanish, all length-two paths act by zero. The representation is absolutely indecomposable exactly when at least one arrow is nonzero. In that case the two vertex scalars of an endomorphism must agree, over every extension. The all-zero representation splits as the sum of the vertex simples.
+
+There are therefore two disjoint sets of indecomposable representations, according to the nonzero direction. In each direction the two scalars form a nonzero pair. The ratio of the two vertex changes of basis acts by a common nonzero multiplier on the pair. The orbits are the lines in a two-dimensional space, of which there are \((q^2-1)/(q-1)=q+1\). This gives \(2(q+1)\) over every finite field. The split coefficient formula identifies the coefficient of \(T\) with \(\dim_\Q E_{d,1}\). The ordinary polynomial is nonzero because it counts the jointly nilpotent representations as well. Since \(\chi_Q(d,d)=2-4=-2\), its degree is \(1-\chi_Q(d,d)=3\).
+\end{proof}
+
+\subsection{An alternating cycle}
+Take the quiver on four vertices with two sources and two sinks, with one arrow from each source to each sink. Permute the two sources and the two sinks simultaneously. Descend the quiver by this permutation composed with \(q\)-Frobenius, and give every geometric vertex dimension one. The category is hereditary and of finite length, since the quiver has no paths of length two. The descended tensor species has one vertex of each of the two types with division field \(\F_{q^2}\), and the chosen class has multiplicity one at each.
+
+An object is geometrically indecomposable exactly when its nonzero arrows connect all four vertices. Indeed an endomorphism is a scalar at each vertex, and a nonzero arrow forces equality at its endpoints. Thus a connected support has only scalar endomorphisms, whereas a disconnected support gives a direct sum by components. With four nonzero arrows the product on one matching divided by the product on the other is the sole invariant. To see this, set the three scalars of a spanning tree to one by rescaling vertex bases successively from a fixed root. The remaining arrow determines the invariant, and the only remaining rescaling is simultaneous scalar multiplication at the vertices. The permutation preserves the two matchings. This stratum therefore contributes \(q^m-1\) fixed classes over \(\F_{q^m}\). A single zero gives a spanning tree and one class for each choice of missing arrow. The permutation exchanges these four classes in two pairs. They contribute four if \(m\) is even and zero otherwise. The fixed classes descend uniquely by the connected-stabilizer argument. The counts are \(q^m-1\) for odd \(m\) and \(q^m+3\) for even \(m\). Any polynomial agreeing on the odd extensions must be \(T-1\), so there is no polynomial valid on both subsequences.
+
+\begin{thebibliography}{99}
+\bibitem{Gabriel} P. Gabriel, Unzerlegbare Darstellungen I, Manuscripta Math. 6 (1972), 71--103.
+\bibitem{Kac80} V. G. Kac, Infinite root systems, representations of graphs and invariant theory, Invent. Math. 56 (1980), 57--92.
+\bibitem{Kac83} V. G. Kac, Root systems, representations of quivers and invariant theory, in Invariant Theory, Lecture Notes in Math. 996, Springer, 1983, 74--108.
+\bibitem{CBVdB} W. Crawley-Boevey and M. Van den Bergh, Absolutely indecomposable representations and Kac--Moody Lie algebras, Invent. Math. 155 (2004), 537--559.
+\bibitem{Hausel} T. Hausel, Kac's conjecture from Nakajima quiver varieties, Invent. Math. 181 (2010), 21--37.
+\bibitem{HLRV} T. Hausel, E. Letellier and F. Rodriguez-Villegas, Positivity for Kac polynomials and DT-invariants of quivers, Ann. of Math. 177 (2013), 1147--1168.
+\bibitem{Elagin} A. Elagin, Thick subcategories on weighted projective curves and nilpotent representations of quivers, Algebr. Represent. Theory 29 (2026), 495--534.
+\bibitem{DengDu} B. Deng and J. Du, Frobenius morphisms and representations of algebras, Trans. Amer. Math. Soc. 358 (2006), 3591--3622.
+\bibitem{DavPur} B. Davison, Purity and 2-Calabi--Yau categories, \href{https://arxiv.org/abs/2106.07692v5}{arXiv:2106.07692v5}.
+\bibitem{DavPW} B. Davison, Nonabelian Hodge theory for stacks and a stacky P=W conjecture, \href{https://arxiv.org/abs/2112.10830v5}{arXiv:2112.10830v5}.
+\bibitem{Borcherds} R. E. Borcherds, Generalized Kac--Moody algebras, J. Algebra 115 (1988), 501--512.
+\bibitem{BSV} T. Bozec, O. Schiffmann and E. Vasserot, On the number of points of nilpotent quiver varieties over finite fields, Ann. Sci. Ec. Norm. Super. 53 (2020), 1501--1544.
+\bibitem{DHSM} B. Davison, L. Hennecart and S. Schlegel Mejia, BPS algebras and generalised Kac--Moody algebras from 2-Calabi--Yau categories, \href{https://arxiv.org/abs/2303.12592v5}{arXiv:2303.12592v5} (2025).
+\bibitem{Gos} L. G\"osmann, A nilpotent version of the first Kac conjecture, \href{https://arxiv.org/abs/2610.37207v1}{arXiv:2610.37207v1} (2026).
+\bibitem{Keller} B. Keller, Introduction to $A_\infty$ algebras and modules, Homology Homotopy Appl. 3 (2001), 1--35.
+\bibitem{BS} G. Bellamy and T. Schedler, Symplectic resolutions of quiver varieties, Selecta Math. 27 (2021), article 36.
+\bibitem{LBP} L. Le Bruyn and C. Procesi, Semisimple representations of quivers, Trans. Amer. Math. Soc. 317 (1990), 585--598.
+\bibitem{DavDR} B. Davison, The critical CoHA of a quiver with potential, Q. J. Math. 68 (2017), 635--703.
+\bibitem{DavInt} B. Davison, The integrality conjecture and the cohomology of preprojective stacks, J. Reine Angew. Math. 804 (2023), 105--154.
+\bibitem{Braden} T. Braden, Hyperbolic localization of intersection cohomology, Transform. Groups 8 (2003), 209--216.
+\end{thebibliography}
+\contact
+\end{document}

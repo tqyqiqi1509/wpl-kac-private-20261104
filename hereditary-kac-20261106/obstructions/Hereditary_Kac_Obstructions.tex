@@ -1,0 +1,163 @@
+\input{common.tex}
+\title{Kac Counts for a Cyclic Species and Tilts of the Projective Line}
+\author{Qiyue Tang}
+\date{November 6, 2026}
+\begin{document}
+\maketitle
+\firstnote{\textit{2020 Mathematics Subject Classification.} Primary 16G20. Secondary 17B67, 16G60.\quad\textit{Keywords.} Absolute indecomposability, Frobenius action, affine root, hereditary heart.}
+
+\begin{abstract}
+In a fixed class of a cyclic species of degree \(e\geq2\), the absolutely indecomposable count over \(\F_{q^m}\) is \(q^m-1+2e\) when \(e\mid m\) and \(q^m-1\) otherwise. No polynomial in \(q^m\) gives the count for all \(m\). The tilt of the projective line at two rational points has counting polynomial \(T-1\) in a Kronecker imaginary-root class of multiplicity one.
+\end{abstract}
+
+\section{Introduction}
+
+Gabriel \cite{Gabriel} classified quivers of finite representation type by Dynkin diagrams. For such a quiver, the dimension vector gives a bijection from indecomposable isomorphism classes over an algebraically closed field to positive roots. Kac \cite{Kac80,Kac83} extended the root-support statement to finite quivers without loops. Real roots still give unique indecomposables, while an imaginary root can support families. Over a finite field, Kac counted the representations that remain indecomposable over an algebraic closure. For a fixed quiver and dimension vector he obtained an integer polynomial in the cardinality of the field.
+
+In the Montecatini lectures, Kac \cite[Sections 1.13--1.15]{Kac83} starts from the Burnside count, separates the indecomposable and absolutely indecomposable counts, and proves integrality and orientation independence. His Conjecture 1 identifies the constant term with root multiplicity for a graph without loops, and Conjecture 2 asks for nonnegative coefficients. His affine example on a graph with \(n+1\) vertices has imaginary-root polynomial \(T+n\). In the two types used here, this gives \(T+2e-1\) for the split cycle on \(2e\) vertices and \(T+1\) for the Kronecker quiver. Crawley-Boevey and Van den Bergh \cite{CBVdB} proved both comparisons for indivisible dimension vectors using deformed preprojective algebras and quiver varieties. Hausel \cite{Hausel} proved the constant-term conjecture in general using Nakajima quiver varieties. Hausel, Letellier and Rodriguez-Villegas \cite{HLRV} proved coefficient positivity by interpreting the polynomial in terms of a Weyl-group isotypical component of cohomology.
+
+For species, the geometry over the algebraic closure carries a diagram permutation in addition to field Frobenius. Hubery \cite{Hubery} related indecomposability with respect to a quiver automorphism to roots of a symmetrizable Cartan matrix. Deng and Du \cite{DD} developed Frobenius descent for algebras and modules and obtained polynomial counting results with the quiver and its automorphism fixed. In an extension tower of a single species the automorphism is instead raised to successive powers. The species used below is the finite-field cyclic bimodule of Kussin \cite[Example 10.8(1)]{Kussin}. In its geometric primitive imaginary class, the all-nonzero arrow locus has a multiplicative parameter, while the boundary consists of two orbits of the diagram permutation. This separates the field-size term from the extension-degree term.
+
+A second issue is the choice of abelian category inside a derived category. The Kronecker quiver and the projective line have equivalent bounded derived categories, and the class of a rational skyscraper sheaf corresponds to the primitive imaginary root. The torsion-pair construction of Happel, Reiten and Smal\o\ \cite{HRS} changes the heart by shifting one of the two classes of a torsion pair. Stanley and van Roosmalen \cite[Section 5]{SVR} describe the resulting constructions in their study of \(t\)-structures on the projective line. Shifting the torsion supported at selected closed points removes those points from the moduli of indecomposables in the positive degree-one torsion class. A bounded heart identifies its Grothendieck group with that of the derived category. This identifies the Euler forms and gives a common lattice for the affine root comparison.
+
+Counting beyond quiver representations can involve arithmetic data other than field cardinality. Schiffmann \cite{Schiffmann} expressed counts of geometrically indecomposable bundles on a smooth projective curve in terms of its Weil numbers. Dobrovolska, Ginzburg and Travkin \cite{DGT} obtained geometric counting formulas for linear categories with suitable moduli hypotheses. Here the relevant arithmetic data can be computed explicitly. The cyclic species contributes a trace on an affine imaginary-root space. For the tilted heart the count is obtained by subtracting the fixed points of Frobenius on the removed support. 
+
+\section{Conventions}
+
+Fix a prime power \(q\), put \(k=\F_q\), and fix an algebraic closure \(\bar k\). Write \(k_m\subset\bar k\) for the extension of degree \(m\geq1\). The Grothendieck group \(K_0\) of an abelian category is generated by object classes with the relations of short exact sequences. For a scalar extension to \(k_m\), \(b_m\) denotes the induced homomorphism on \(K_0\). An object over \(k_m\) is absolutely indecomposable if its extension to \(\bar k\) is nonzero and admits no nontrivial direct sum decomposition. We count isomorphism classes with weight one. For a positive integer \(d\), \(\mathbf1_{d\mid m}\) is one when the condition holds and zero otherwise.
+
+\section{A cyclic species}\label{sec:species}
+
+Fix \(e\geq2\). Let \(K=k_e\), let \(\sigma(a)=a^q\) for \(a\in K\), and give \(M=K\oplus K\) its usual left \(K\)-action and the right action
+\[
+ (x,y)a=(xa,y\sigma(a)).
+\]
+Let \(\mathcal B_e\) be the category of triples \((U,V,f)\) with \(U,V\) finite-dimensional right \(K\)-vector spaces and \(f:U\otimes_K M\to V\) right \(K\)-linear. A morphism is a pair of linear maps commuting with \(f\). Scalar extension is tensor extension of the triangular algebra
+\(\begin{psmallmatrix}K&M\\0&K\end{psmallmatrix}\), using right modules.
+
+\begin{lemma}\label{lem:species}
+The category \(\mathcal B_e\) is hereditary. Its full Grothendieck group is \(\Z^2\) via the dimensions over \(K\). After extension to \(\bar k\) its quiver has vertices \(u_i,v_i\) for \(i\in\Z/e\Z\) and arrows \(u_i\to v_i\) and \(u_i\to v_{i+1}\). Frobenius permutes both sets of vertices by \(i\mapsto i+1\).
+\end{lemma}
+\begin{proof}
+Kernels and cokernels are taken at the two vertices. The objects \((U,U\otimes_K M,\mathrm{id}_{U\otimes_K M})\) and \((0,V,0)\) are projective since a map out of either is determined by its component on \(U\) or \(V\), respectively. In the first case the arrow condition forces the other component to be the induced tensor map followed by the target arrow map. These Hom functors are exact because vertex spaces are vector spaces over \(K\). Their direct sum surjects onto \((U,V,f)\) by the identity on \(U\) and \((w,v)\mapsto f(w)+v\) on the second vertex. The kernel is \((0,U\otimes_K M,0)\), embedded by \(w\mapsto(w,-f(w))\). The subobject \((0,V,0)\) of \((U,V,f)\) and its quotient \((U,0,0)\) give the asserted Grothendieck coordinates.
+
+The factors of \(K\otimes_k\bar k\) are indexed by the embeddings \(\sigma^i\). The ordinary summand of \(M\) links equal indices. On the factor of the second summand with left index \(i\), right multiplication by \(a\) acts by \(\sigma^i(\sigma(a))\), giving right index \(i+1\). Applying \(q\)-power Frobenius to the embeddings advances both indices. Thus scalar extension sends the class \((a,b)\) to the vector with \(a\) at each \(u_i\) and \(b\) at each \(v_i\). Over \(k_m\), the factors of \(K\otimes_k k_m\) correspond to the orbits of \(i\mapsto i+m\). Their simple classes extend to sums of the corresponding disjoint sets of geometric simple classes. Hence extension from \(k_m\) to \(\bar k\) is injective on \(K_0\).
+\end{proof}
+
+\subsection{Affine root data}
+
+The underlying unoriented graph is a cycle on \(2e\) vertices. Use the affine Kac--Moody algebra of type \(A_{2e-1}^{(1)}\) over \(\Q\), with the simple roots indexed by those vertices. Its generalized Cartan matrix has diagonal entries \(2\) and off-diagonal entries equal to minus the number of edges between the vertices. The root lattice is the free abelian group on the simple roots, identified with the geometric \(K_0\) by the geometric simple classes. Its primitive imaginary root \(\delta\) is the sum of the simple roots. It is the geometric image of \(\alpha=(1,1)\).
+
+Write \(\mathfrak g_\delta\) for the weight space of \(\delta\). The diagram rotation advancing both indices induces an action \(\gamma\) on this space by permuting the Chevalley generators of the derived affine algebra. In the loop realization \cite[Chapter 7]{KacBook}, with variable \(t\), \(\mathfrak g_\delta\) is the traceless diagonal matrices in \(\mathfrak{sl}_{2e}(\Q)\) tensored with \(t\). To calculate the rotation, label the vertices consecutively around the cycle, so the advance of both indices is a rotation by two. Choose the order of simple positive generators in the loop quotient as
+\[
+ E_{12}, E_{23},\ldots,E_{2e-1,2e},\ tE_{2e,1},
+\]
+where \(E_{ij}\) is the matrix unit in row \(i\), column \(j\). On the standard coordinate vectors over \(\Q[t,t^{-1}]\), take the linear map sending the \(j\)-th vector to the \((j+1)\)-st for \(j<2e\), and the last to \(t^{-1}\) times the first. Conjugation cycles the displayed generators. It also cycles their negative partners, which are the transposed matrix units with inverse Laurent factors. The central quotient is an isomorphism on nonzero root spaces. Thus \(\gamma\) acts by the square of this conjugation on \(\mathfrak g_\delta\). On diagonal coordinates the Laurent factors cancel. There are two cycles of length \(e\), and passing to the traceless subspace removes the invariant scalar line. Consequently
+\[
+ \dim_{\Q}\mathfrak g_\delta=2e-1,\qquad
+ \Tr(\gamma^m\mid\mathfrak g_\delta)=2e\mathbf1_{e\mid m}-1.
+\]
+
+\subsection{Orbits and descent}
+
+In dimension \(\delta\), choose one basis vector at each vertex. Write \(x_i\) for the scalar of \(u_i\to v_i\) and \(y_i\) for that of \(u_i\to v_{i+1}\). Let \(U_\delta\subset\mathbb A^{2e}_{\bar k}\) be the open set where at most one coordinate is zero, and let \(G=(\mathbb G_m)^{2e}\) act by changes of basis. Over a field the endomorphism scalars at the ends of a nonzero arrow must agree. Assigning a scalar to each connected component of the graph of nonzero arrows gives every endomorphism. The same components give a direct sum decomposition. The graph is connected precisely on \(U_\delta\), and the stabilizer there is the diagonal \(\mathbb G_m\). The quotient stack \([U_\delta/G]\) describes fibrewise absolutely indecomposable families of vertex line bundles. Indeed the complement is a union of loci cut out by pairs of coordinates, and a map factors through an open subscheme exactly when all its geometric points do. Changes of local frames give the quotient description over arbitrary bases.
+
+For all arrows nonzero, the invariant
+\[
+ \frac{\prod_i x_i}{\prod_i y_i}
+\]
+classifies the orbits. Each vertex basis factor occurs once in the numerator and once in the denominator. Removing one edge leaves a tree. Starting with a basis at a single vertex, one can successively choose the bases at neighboring vertices to normalize each tree arrow to one. The invariant then determines the remaining scalar, and every nonzero invariant occurs. With exactly one zero arrow, the same normalization on the remaining tree yields one orbit for each zero position.
+
+\begin{theorem}\label{thm:periodic}
+Let \(a_\alpha(m)\) count absolutely indecomposable objects of class \(b_m\alpha\) in the scalar extension of \(\mathcal B_e\) to \(k_m\). For every \(m\geq1\),
+\[
+ a_\alpha(m)=q^m-1+2e\mathbf1_{e\mid m}
+            =q^m+\Tr(\gamma^m\mid\mathfrak g_\delta).
+\]
+There is no \(P\in\Q[T]\) satisfying \(a_\alpha(m)=P(q^m)\) for every \(m\geq1\).
+\end{theorem}
+\begin{proof}
+On geometric representations, let \(F\) act by raising coordinates to \(q^m\) and moving the indices forward by \(m\). It acts the same way on the frame group. An \(F\)-fixed representative descends by Galois descent for vector spaces and arrow maps, with vertex descent data given by permutation of the chosen bases.
+
+Suppose \(F(z)=g\cdot z\) for a geometric representative \(z\) and \(g\in G(\bar k)\). The map \(h\mapsto h^{-1}F(h)\) on \(G(\bar k)\) is surjective. Number the positions on a cycle of length \(\ell\) by \(j\in\Z/\ell\Z\), with \(F(h)_j=h_{j-1}^{q^m}\). To prescribe the \(j\)-th coordinate \(c_j\ne0\) of \(h^{-1}F(h)\), set \(h_j=h_{j-1}^{q^m}/c_j\). Iterating around the cycle gives \(h_0^{q^{m\ell}-1}=\prod_{j=1}^{\ell}c_j^{q^{m(\ell-j)}}\), with \(c_\ell=c_0\). A nonzero solution exists in \(\bar k\), and the recursion determines the other coordinates. Choose \(h\) with \(h^{-1}F(h)=g^{-1}\). Then \(h\cdot z\) is fixed. If \(z,z'\) are fixed and \(z'=h\cdot z\), then \(h^{-1}F(h)\) is in the diagonal scalar stabilizer. Multiplying \(h\) by a scalar makes it \(F\)-fixed, by solving the corresponding equation of exponent \(q^m-1\). Thus each fixed orbit contributes exactly one rational isomorphism class. The injectivity on \(K_0\) in Lemma~\ref{lem:species} identifies the descended class with \(b_m\alpha\).
+
+The all-nonzero parameter is sent to its \(q^m\)-th power, giving \(q^m-1\) fixed orbits. The zero positions form two \(e\)-cycles under the one-step rotation. Their \(m\)-step rotation fixes \(2e\) positions when \(e\mid m\) and none otherwise. This proves the count and the trace identity. A polynomial \(P(T)-T\) bounded at the unbounded sequence \(T=q^m\) must be constant. The correction takes two distinct values on infinite subsequences.
+\end{proof}
+
+\section{Tilts of the projective line}\label{sec:heart}
+
+Let \(C=\mathbf P^1_k\) and let \(S\) be a finite set of closed points of \(C\). Denote their residue degrees by \(d_p=[k(p):k]\). In \(\operatorname{coh}C\), let \(\mathcal T_S\) consist of torsion sheaves supported on \(S\) and let \(\mathcal F_S\) consist of sheaves with no nonzero subsheaf in \(\mathcal T_S\). The maximal subsheaf supported on \(S\) is obtained by taking the summands at those points in the torsion subsheaf. Its quotient belongs to \(\mathcal F_S\), and \(\Hom(\mathcal T_S,\mathcal F_S)=0\). These are the torsion-pair conditions.
+
+Write \(D^b(\operatorname{coh}C)\) for the bounded derived category, with shift convention \(H^j(E[a])=H^{j+a}(E)\). Let \(\mathcal H_S\) be the shifted Happel--Reiten--Smal\o\ heart with \(H^0\) in \(\mathcal F_S\), \(H^1\) in \(\mathcal T_S\), and all other cohomology zero. For a field extension we use the same construction on the extended curve and the inverse image of \(S\).
+
+\begin{lemma}\label{lem:heart}
+The category \(\mathcal H_S\) is hereditary and has finite-dimensional Hom and Ext groups. Every object is a direct sum of an object of \(\mathcal F_S\) and one of \(\mathcal T_S[-1]\). For a finite extension \(L/k\), its extended heart is equivalent to objects of \(\mathcal H_S\) with an \(L\)-action.
+\end{lemma}
+\begin{proof}
+The local rings at closed points are discrete valuation rings. Finitely generated modules there have free resolutions of length at most one, so the local Ext sheaves vanish in degrees greater than one. The first local Ext sheaf has finite support since the source is locally free off its torsion support. The local-to-global Ext spectral sequence gives the vanishing in degree two. The cohomology triangle of any object of the heart splits because its connecting map is in \(\Ext^2(\mathcal T_S,\mathcal F_S)\).
+
+A coherent sheaf on the smooth curve is a direct sum of its torsion subsheaf and a vector bundle. Indeed the quotient by torsion is locally free, and its first Ext with torsion vanishes because this Ext is the first cohomology of a sheaf of finite support. For \(F\in\mathcal F_S\) and \(T\in\mathcal T_S\), the torsion summand of \(F\) has support disjoint from \(T\), so all its Ext groups with \(T\) vanish by the local-to-global sequence. The vector bundle summand also has \(\Ext^1(-,T)=0\) by the preceding argument. Hence \(\Ext^1(F,T)=0\). Between pairs of unshifted summands or pairs of shifted summands the second derived Hom vanishes by heredity of coherent sheaves. The two mixed second derived Hom groups are \(\Ext^1(F,T)\) and \(\Ext^3(T,F)\), both zero. Yoneda \(\Ext^2\) in the heart injects into the second derived Hom. In detail, write the two-extension as \(0\to Y\to E\to E'\to X\to0\), and let \(Z\) be the image of \(E\to E'\). Its two factors are \(0\to Y\to E\to Z\to0\) and the class of \(0\to Z\to E'\to X\to0\) in \(\Ext^1(X,Z)\). If its derived connecting image vanishes, the long exact Hom sequence lifts the class to \(\Hom(X,E[1])=\Ext^1(X,E)\), so the Yoneda product vanishes. Thus the heart is hereditary. Finiteness follows from the corresponding derived Hom groups on the proper curve.
+
+For a finite extension \(L/k\), the projection \(C_L=C\times_k\Spec L\to C\) gives pullback and pushforward, both exact on coherent sheaves and preserving the two support conditions in the respective directions. For pullback, torsion is the direct sum over its closed supports and vector bundles stay locally free. For pushforward, the same decomposition applies, and a vector bundle pushes forward to a vector bundle along a finite locally free morphism. Hence both functors preserve the hearts and their adjunction restricts to the hearts. On free \(L\)-action objects, full faithfulness of the pushforward with \(L\)-action follows from this adjunction and from the identification of pushforward of pullback with \(L\otimes_k-\). Every object of the extended heart is a summand of the pullback of its pushforward. The counit has a section induced by the diagonal idempotent in \(L\otimes_k L\). Likewise, for an action on \(X\) in \(\mathcal H_S\), the action map \(L\otimes_k X\to X\) has an \(L\)-linear section given by the separability idempotent. These sections exist since \(L/k\) is finite separable. Idempotents split in both hearts, so full faithfulness on free objects extends to all summands and every action object is in the image.
+\end{proof}
+
+\subsection{The Grothendieck group and the imaginary root}
+
+A bounded heart has the same Grothendieck group as its ambient triangulated category, with inverse to the inclusion given by the alternating sum of cohomology classes for its \(t\)-structure. For the projective line, the classes of \(\mathcal O\) and \(\mathcal O(-1)\) generate. Indeed the diagonal of \(C\times C\) has ideal \(\mathcal O(-1)\boxtimes\mathcal O(-1)\). Tensor its two-term resolution with the pullback of a coherent sheaf \(E\) from the first factor. The resolution remains exact because the diagonal is flat over the first factor. Under derived pushforward to the second factor, the diagonal term gives \(E\). The other terms give the cohomology complexes of \(E\) and \(E(-1)=E\otimes\mathcal O(-1)\) tensored with \(\mathcal O\) and \(\mathcal O(-1)\), respectively. Taking classes gives
+\[
+ [E]=\chi(E)[\mathcal O]-\chi(E(-1))[\mathcal O(-1)],
+\]
+where \(\chi\) is the alternating sum of dimensions of sheaf cohomology. The rank and degree pairs of the two classes are \((1,0)\) and \((1,-1)\). They give a basis of \(\Z^2\), so rank and degree give an isomorphism on the full group. The same basis works after extension, and pullback acts as the identity in these coordinates.
+
+Use \([\mathcal O]\) and \(-[\mathcal O(-1)]\) as the two simple roots. For classes of sheaves the Euler pairing is \(\dim\Hom-\dim\Ext^1\), extended bilinearly to \(K_0\). Its diagonal entries on these two classes are \(1\), and its off-diagonal entries are \(0\) and \(-2\), from \(\chi(\mathcal O(-1))=0\) and \(\chi(\mathcal O(1))=2\). Its symmetrization gives the Cartan matrix of the Kronecker quiver. The sum
+\(\delta=[\mathcal O]-[\mathcal O(-1)]\) is the class of a rational skyscraper sheaf by the exact sequence of a rational divisor. It has rank zero and degree one. In the affine algebra \(A_1^{(1)}\), the root space at \(\delta\) is the diagonal traceless line of \(\mathfrak{sl}_2(\Q)\) tensored with \(t\), so \(\dim_{\Q}\mathfrak g_\delta=1\). The two simple root classes are defined over \(k\), and the induced diagram action fixes both.
+
+\subsection{Length-one families and counting}
+
+By Lemma~\ref{lem:heart}, an indecomposable is either unshifted or is a shifted torsion sheaf supported on \(S\). A nonzero shifted torsion sheaf has negative degree, and any vector bundle of positive rank has nonzero rank. Thus an indecomposable of class \(\delta\) is a torsion sheaf of degree one supported outside \(S\). For a torsion sheaf its degree is the sum of its lengths at closed points weighted by residue degree. Degree one therefore forces a rational support point and length one there. The sheaf is its residue field, and it remains indecomposable after every extension.
+
+For families in this class use finitely presented sheaves on \(C\times B\), flat over the base scheme \(B\), with geometric fibres of length one and support disjoint from \(S\times B\). This is the ordinary flat sheaf family model for these degree-zero complexes. The closed subscheme defined by the annihilator is proper and quasi-finite over \(B\), hence finite. Near a given fibre choose a rational point of \(C\) whose base change avoids its length-one support. Properness allows restriction to the open subset of \(B\) over which the support avoids that point. Restrict further to an affine open \(\Spec R\) of this subset. If \(x\) is an affine coordinate, the family corresponds to a finitely presented \(R[x]\)-module. It is finite over \(R\) because its support is finite. The determinant trick applied to the action of \(x\) on a finite set of \(R\)-generators gives a monic polynomial annihilating the module. Passing to the quotient of \(R[x]\) by that polynomial preserves finite presentation. The quotient ring is finite free over \(R\), so the module is finitely presented over \(R\). It is flat with one-dimensional fibres, hence is locally free of rank one. The coordinate ring of the affine open acts on that line through its endomorphism algebra \(\mathcal O_B\). This action gives a section of the affine open over \(B\), and the sheaf is the pushforward of the line bundle on its graph. These descriptions glue by uniqueness of the action and the section. Conversely the pushforward along the graph of any section outside \(S\) gives such a family. In particular this groupoid is represented by the stack
+\[
+ (C\setminus S)\times B\mathbb G_m,
+\]
+where \(B\mathbb G_m\) is the classifying stack of line bundles. The argument uses the action on the line bundle over \(B\) itself and applies to nonreduced bases.
+
+\begin{theorem}\label{thm:negative}
+Let \(a_\delta(m)\) count absolutely indecomposable objects of class \(b_m\delta\) in the extended heart over \(k_m\). Then
+\[
+ a_\delta(m)=q^m+1-\sum_{p\in S}d_p\mathbf1_{d_p\mid m}
+ \qquad(m\geq1).
+\]
+A single polynomial in \(q^m\) gives these counts for every \(m\) precisely when all points of \(S\) are rational. In that case the polynomial is \(T+1-|S|\). For two rational points it is \(T-1\), with constant coefficient \(-1\) and root multiplicity \(1\).
+\end{theorem}
+\begin{proof}
+There are \(q^m+1\) points of \(C(k_m)\), and a point \(p\) of residue degree \(d_p\) contributes exactly \(d_p\) embeddings of its residue field into \(k_m\) if \(d_p\mid m\), and zero otherwise. Subtracting these contributions gives the formula. If a polynomial gives the count, its difference from \(T\) is bounded along \(q^m\) and hence constant. When there is a nonrational point, the sum is larger at a common multiple of the residue degrees than at \(m=1\), which excludes constancy. If every point is rational the sum equals \(|S|\) for all \(m\). The resulting polynomial is unique since the evaluation points \(q^m\) are distinct. For two rational points its constant is \(-1\).
+\end{proof}
+
+For nonempty \(S\), the geometric effective monoid contains both \(\delta\) and \(-\delta\), represented by a skyscraper outside the inverse image of \(S\) and a shifted skyscraper inside it. Already over \(k\), choose a closed point in \(S\) and one outside \(S\). Their shifted and unshifted skyscraper classes are negative and positive multiples of \(\delta\), respectively. Taking direct sums to equalize the absolute degrees gives opposite nonzero effective classes over \(k\). The heart is also non-Noetherian already over \(k\). For \(p\in S\) and \(n\geq1\), the coherent quotient \(\mathcal O(np)/\mathcal O\) lies in \(\mathcal T_S\). Rotation of its defining short exact sequence yields an inclusion
+\[
+ \bigl(\mathcal O(np)/\mathcal O\bigr)[-1]\ \hookrightarrow\ \mathcal O
+\]
+in the tilted heart with cokernel \(\mathcal O(np)\). The inclusions of the divisor line bundles induce compatible inclusions of these shifted quotients. They are strict because the successive coherent quotients \(\mathcal O((n+1)p)/\mathcal O(np)\) are nonzero torsion sheaves on \(S\). This gives an infinite strictly increasing chain of subobjects of \(\mathcal O\).
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{Gabriel} P. Gabriel, Unzerlegbare Darstellungen I, Manuscripta Math. 6 (1972), 71--103.
+\bibitem{Kac80} V. G. Kac, Infinite root systems, representations of graphs and invariant theory, Invent. Math. 56 (1980), 57--92.
+\bibitem{Kac83} V. G. Kac, Root systems, representations of quivers and invariant theory, in Invariant Theory, Lecture Notes in Math. 996, Springer, 1983, 74--108.
+\bibitem{CBVdB} W. Crawley-Boevey and M. Van den Bergh, Absolutely indecomposable representations and Kac--Moody Lie algebras, with an appendix by H. Nakajima, Invent. Math. 155 (2004), 537--559.
+\bibitem{Hausel} T. Hausel, Kac's conjecture from Nakajima quiver varieties, Invent. Math. 181 (2010), 21--37.
+\bibitem{HLRV} T. Hausel, E. Letellier and F. Rodriguez-Villegas, Positivity for Kac polynomials and DT-invariants of quivers, Ann. of Math. (2) 177 (2013), 1147--1168.
+\bibitem{Hubery} A. Hubery, Quiver representations respecting a quiver automorphism: a generalisation of a theorem of Kac, \href{https://arxiv.org/abs/math/0203195}{arXiv:math/0203195}.
+\bibitem{DD} B. Deng and J. Du, Frobenius morphisms and representations of algebras, Trans. Amer. Math. Soc. 358 (2006), 3591--3622.
+\bibitem{Kussin} D. Kussin, Weighted noncommutative regular projective curves, J. Noncommut. Geom. 10 (2016), 1465--1540.
+\bibitem{HRS} D. Happel, I. Reiten and S. O. Smal\o, Tilting in abelian categories and quasitilted algebras, Mem. Amer. Math. Soc. 120 (1996), no. 575.
+\bibitem{SVR} D. Stanley and A.-C. van Roosmalen, \(t\)-structures for hereditary categories, Math. Z. 293 (2019), 731--766.
+\bibitem{Schiffmann} O. Schiffmann, Indecomposable vector bundles and stable Higgs bundles over smooth projective curves, Ann. of Math. (2) 183 (2016), 297--362.
+\bibitem{DGT} G. Dobrovolska, V. Ginzburg and R. Travkin, Moduli spaces, indecomposable objects and potentials over a finite field, \href{https://arxiv.org/abs/1612.01733}{arXiv:1612.01733}.
+\bibitem{KacBook} V. G. Kac, Infinite-dimensional Lie algebras, 3rd ed., Cambridge University Press, 1990.
+\end{thebibliography}
+\endgroup
+\contact
+\end{document}

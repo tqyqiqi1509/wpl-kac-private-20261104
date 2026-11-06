@@ -1,0 +1,72 @@
+[
+  {
+    "file": "obstructions/Hereditary_Kac_Obstructions.tex",
+    "calendars": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "status": "pending_bitcoin_block"
+  },
+  {
+    "file": "obstructions/Hereditary_Kac_Obstructions.pdf",
+    "calendars": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "status": "pending_bitcoin_block"
+  },
+  {
+    "file": "obstructions/common.tex",
+    "calendars": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "status": "pending_bitcoin_block"
+  },
+  {
+    "file": "hereditary-length/Hereditary_Length_Kac.tex",
+    "calendars": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "status": "pending_bitcoin_block"
+  },
+  {
+    "file": "hereditary-length/Hereditary_Length_Kac.pdf",
+    "calendars": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "status": "pending_bitcoin_block"
+  },
+  {
+    "file": "hereditary-length/common.tex",
+    "calendars": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "status": "pending_bitcoin_block"
+  },
+  {
+    "file": "SHA256SUMS.txt",
+    "calendars": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "status": "pending_bitcoin_block"
+  }
+]

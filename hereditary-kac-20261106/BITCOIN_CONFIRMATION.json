@@ -1,0 +1,17 @@
+{
+  "status": "bitcoin_block_verified",
+  "block_height": 974758,
+  "block_hash": "00000000000000000001b42ffd6d98932a48823e9c17f3c5ea9872729b4bbb89",
+  "block_header_time_utc": "2026-11-06T04:03:14+00:00",
+  "merkle_root": "d7b1746d0fc5c8916c721b8fb93281a7eea03139d6e54cabfa38e6d215921793",
+  "block_url": "https://mempool.space/block/00000000000000000001b42ffd6d98932a48823e9c17f3c5ea9872729b4bbb89",
+  "verified_proofs": [
+    "hereditary-length/common.tex.ots",
+    "hereditary-length/Hereditary_Length_Kac.pdf.ots",
+    "hereditary-length/Hereditary_Length_Kac.tex.ots",
+    "obstructions/common.tex.ots",
+    "obstructions/Hereditary_Kac_Obstructions.pdf.ots",
+    "obstructions/Hereditary_Kac_Obstructions.tex.ots",
+    "SHA256SUMS.txt.ots"
+  ]
+}
